@@ -187,7 +187,7 @@ hologram-provider: TEXT_DISPLAYS
 # - MCRPG
 # - NONE
 # - %mmocore_level% or any PlaceholderAPI placeholder
-level-plugin: MMOCORE
+level-plugin: NONE
 
 # Plugin providing classes. This will propagate to MMOItems for
 # item requirements and MMOInventory for class slot requirements.
@@ -203,7 +203,7 @@ level-plugin: MMOCORE
 # - RACESANDCLASSES
 # - NONE
 # - %mmocore_class% or any PlaceholderAPI placeholder
-class-plugin: MMOCORE
+class-plugin: NONE
 
 # Plugin providing mana and stamina. This works on MMOItems item
 # requirements and skill costs for MMOItems/MMOCore.
@@ -221,7 +221,7 @@ class-plugin: MMOCORE
 # - AURELIUMSKILLS, AURASKILLS (Mana only)
 # - MYTHICLIB
 # - NONE (Mana is food)
-mana-plugin: MMOCORE
+mana-plugin: NONE
 
 # Enable WorldGuard/Residence flag checks for specific things.
 # If you do not use WG or Residence flags, it is recommended
