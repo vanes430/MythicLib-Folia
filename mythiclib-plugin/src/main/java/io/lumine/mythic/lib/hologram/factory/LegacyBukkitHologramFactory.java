@@ -173,7 +173,7 @@ public class LegacyBukkitHologramFactory implements HologramFactory {
 
                     for (Iterator<ArmorStand> var4 = this.getSpawnedEntities().iterator(); var4.hasNext(); offset += 0.25D) {
                         ArmorStand as = (ArmorStand) var4.next();
-                        as.teleport(loc.add(0.0D, offset, 0.0D));
+                        as.teleportAsync(loc.add(0.0D, offset, 0.0D));
                     }
                 }
 

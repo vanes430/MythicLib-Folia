@@ -114,7 +114,7 @@ public class BukkitHologramFactory implements HologramFactory /*, Listener*/ {
 
             Location clone = loc.clone();
             for (TextDisplay textDisplay : getSpawnedEntities()) {
-                textDisplay.teleport(clone);
+                textDisplay.teleportAsync(clone);
                 clone.subtract(0, LINE_OFFSET, 0);
             }
         }
