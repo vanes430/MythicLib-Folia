@@ -25,7 +25,10 @@ dependencies {
     compileOnly(libs.placeholderapi) { isTransitive = false }
     // Transitives allowed: the spigot artifact alone carries no API classes.
     compileOnly(libs.packetevents.spigot)
-    compileOnly(libs.mythic.dist) { isTransitive = false }
+    // Selective MythicMobs API jar extracted from the premium 5.12.1 jar
+    // (see tools/extract-mythicmobs-api.py) - compile-only, provided by the
+    // MythicMobs plugin itself at runtime.
+    compileOnly(files("../libs/mythicmobs-api-slim.jar"))
     compileOnly(libs.profile.api) { isTransitive = false }
     compileOnly(libs.nbt.api.plugin) { isTransitive = false }
     compileOnly(libs.worldguard.bukkit) {

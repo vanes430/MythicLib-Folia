@@ -19,7 +19,6 @@ placeholderapi = "2.11.6"
 packetevents = "2.9.0"
 worldguard = "7.0.12"
 worldedit = "7.3.9-beta"
-mythicmobs = "5.13.1-SNAPSHOT"
 profileApi = "1.2"
 nbtApi = "2.14.1"
 glowapi = "1.4.8"
@@ -64,7 +63,6 @@ placeholderapi = { module = "me.clip:placeholderapi", version.ref = "placeholder
 packetevents-spigot = { module = "com.github.retrooper:packetevents-spigot", version.ref = "packetevents" }
 worldguard-bukkit = { module = "com.sk89q.worldguard:worldguard-bukkit", version.ref = "worldguard" }
 worldedit-bukkit = { module = "com.sk89q.worldedit:worldedit-bukkit", version.ref = "worldedit" }
-mythic-dist = { module = "io.lumine:Mythic-Dist", version.ref = "mythicmobs" }
 profile-api = { module = "fr.phoenixdevt:Profile-API", version.ref = "profileApi" }
 nbt-api-plugin = { module = "de.tr7zw:item-nbt-api-plugin", version.ref = "nbtApi" }
 glowapi = { module = "org.inventivetalent:glowapi", version.ref = "glowapi" }
