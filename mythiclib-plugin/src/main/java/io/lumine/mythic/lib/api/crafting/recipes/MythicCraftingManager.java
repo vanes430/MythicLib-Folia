@@ -1,5 +1,9 @@
 package io.lumine.mythic.lib.api.crafting.recipes;
 
+import java.util.concurrent.ConcurrentHashMap;
+
+import java.util.Map;
+
 import io.lumine.mythic.lib.MythicLib;
 import io.lumine.mythic.lib.api.crafting.ingredients.MythicBlueprintInventory;
 import io.lumine.mythic.lib.api.crafting.ingredients.MythicRecipeInventory;
@@ -68,7 +72,7 @@ public class MythicCraftingManager implements Listener {
     /**
      * The link of name to recipe
      */
-    @NotNull private static final HashMap<String, MythicRecipe> loadedRecipes = new HashMap<>();
+    @NotNull private static final Map<String, MythicRecipe> loadedRecipes = new ConcurrentHashMap<>();
     /**
      * Loads a recipe into the manager, allowing it to be used with the {@link RecipeUIFilter}.
      * Fails if there already is a recipe of that name.
@@ -168,11 +172,11 @@ public class MythicCraftingManager implements Listener {
     /**
      * The list of recipes checked by each station (they must be live)
      */
-    @NotNull private static final HashMap<MythicRecipeStation, ArrayList<MythicRecipeBlueprint>> perStationRecipes = new HashMap<>();
+    @NotNull private static final Map<MythicRecipeStation, ArrayList<MythicRecipeBlueprint>> perStationRecipes = new ConcurrentHashMap<>();
     /**
      * The list of custom stations out there yeah
      */
-    @NotNull private static final HashMap<String, ArrayList<MythicRecipeBlueprint>> perCustomRecipes = new HashMap<>();
+    @NotNull private static final Map<String, ArrayList<MythicRecipeBlueprint>> perCustomRecipes = new ConcurrentHashMap<>();
     /**
      * Get the stations registered to this station.
      * @param station The station kind to check

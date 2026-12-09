@@ -1,5 +1,7 @@
 package io.lumine.mythic.lib.api.crafting.ingredients;
 
+import java.util.concurrent.ConcurrentHashMap;
+
 import io.lumine.mythic.lib.MythicLib;
 import io.lumine.mythic.lib.api.crafting.uifilters.IngredientUIFilter;
 import io.lumine.mythic.lib.api.crafting.uimanager.ProvidedUIFilter;
@@ -343,7 +345,7 @@ public class MythicIngredient implements Cloneable {
     /**
      * List of ingredients that can be used with the {@link IngredientUIFilter} filter.
      */
-    final static HashMap<String, MythicIngredient> enabledIngredients = new HashMap<>();
+    final static Map<String, MythicIngredient> enabledIngredients = new ConcurrentHashMap<>();
     /**
      * Enables a MythicIngredient to be used and found with ease globally.
      * <p></p>

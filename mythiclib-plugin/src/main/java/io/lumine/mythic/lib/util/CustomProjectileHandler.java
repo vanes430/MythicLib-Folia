@@ -1,5 +1,9 @@
 package io.lumine.mythic.lib.util;
 
+import java.util.concurrent.ConcurrentHashMap;
+
+import java.util.Collections;
+
 import io.lumine.mythic.lib.MythicLib;
 import io.lumine.mythic.lib.UtilityMethods;
 import io.lumine.mythic.lib.comp.interaction.InteractionType;
@@ -15,7 +19,7 @@ import java.util.Set;
 
 // TODO use in default skill handlers
 public class CustomProjectileHandler {
-    private final Set<Integer> untargetable = new HashSet<>();
+    private final Set<Integer> untargetable = Collections.newSetFromMap(new ConcurrentHashMap<>());
     private final PlayerMetadata caster;
     private final InteractionType interactionType;
 

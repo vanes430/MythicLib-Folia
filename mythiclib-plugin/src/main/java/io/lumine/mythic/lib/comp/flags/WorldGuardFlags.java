@@ -1,5 +1,7 @@
 package io.lumine.mythic.lib.comp.flags;
 
+import java.util.concurrent.ConcurrentHashMap;
+
 import com.sk89q.worldedit.bukkit.BukkitAdapter;
 import com.sk89q.worldguard.WorldGuard;
 import com.sk89q.worldguard.bukkit.WorldGuardPlugin;
@@ -21,7 +23,7 @@ import java.util.logging.Level;
 public class WorldGuardFlags implements FlagPlugin {
     private final WorldGuard worldguard;
     private final WorldGuardPlugin worldguardPlugin;
-    private final Map<CustomFlag, StateFlag> flags = new HashMap<>();
+    private final Map<CustomFlag, StateFlag> flags = new ConcurrentHashMap<>();
 
     public WorldGuardFlags() {
         this.worldguard = WorldGuard.getInstance();

@@ -1,5 +1,7 @@
 package io.lumine.mythic.lib.util;
 
+import java.util.concurrent.ConcurrentHashMap;
+
 import io.lumine.mythic.lib.MythicLib;
 import io.lumine.mythic.lib.util.lang3.Validate;
 import org.bukkit.Bukkit;
@@ -27,7 +29,7 @@ import java.util.function.BiPredicate;
  * @author jules
  */
 public class FlushableRegistry<K, V> implements Closeable, Listener {
-    private final Map<K, V> registry = new HashMap<>();
+    private final Map<K, V> registry = new ConcurrentHashMap<>();
     private final BiPredicate<K, V> condition;
     private final long period;
 

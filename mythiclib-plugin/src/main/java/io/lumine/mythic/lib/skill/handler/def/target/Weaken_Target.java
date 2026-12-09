@@ -1,5 +1,7 @@
 package io.lumine.mythic.lib.skill.handler.def.target;
 
+import java.util.concurrent.ConcurrentHashMap;
+
 import io.lumine.mythic.lib.MythicLib;
 import io.lumine.mythic.lib.api.event.AttackEvent;
 import io.lumine.mythic.lib.skill.SkillMetadata;
@@ -36,7 +38,7 @@ public class Weaken_Target extends SkillHandler<TargetSkillResult> implements Li
         super(config);
     }
 
-    private final Map<UUID, Double> markedEntities = new HashMap<>();
+    private final Map<UUID, Double> markedEntities = new ConcurrentHashMap<>();
 
     @Override
     public @NotNull TargetSkillResult getResult(SkillMetadata meta) {

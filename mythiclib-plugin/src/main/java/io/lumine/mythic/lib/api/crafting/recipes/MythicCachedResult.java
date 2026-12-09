@@ -1,5 +1,9 @@
 package io.lumine.mythic.lib.api.crafting.recipes;
 
+import java.util.concurrent.ConcurrentHashMap;
+
+import java.util.Map;
+
 import io.lumine.mythic.lib.api.crafting.ingredients.MythicBlueprintInventory;
 import io.lumine.mythic.lib.api.crafting.ingredients.MythicRecipeInventory;
 import io.lumine.mythic.lib.api.item.ItemTag;
@@ -25,7 +29,7 @@ public class MythicCachedResult {
     /**
      * All the current loaded results.
      */
-    @NotNull final static HashMap<UUID, MythicCachedResult> results = new HashMap<>();
+    @NotNull final static Map<UUID, MythicCachedResult> results = new ConcurrentHashMap<>();
 
     /**
      * Destroys this cached result, removes it from the loaded ones and its done for.

@@ -1,5 +1,7 @@
 package io.lumine.mythic.lib.module;
 
+import java.util.concurrent.ConcurrentHashMap;
+
 import io.lumine.mythic.lib.util.annotation.NotUsed;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -12,8 +14,8 @@ import java.util.Map;
 @NotUsed
 @Deprecated
 public class ModuleRegistry {
-    private final Map<String, MMOPlugin> plugins = new HashMap<>();
-    private final Map<String, Module> registry = new HashMap<>();
+    private final Map<String, MMOPlugin> plugins = new ConcurrentHashMap<>();
+    private final Map<String, Module> registry = new ConcurrentHashMap<>();
 
     /**
      * Sorted list including all managers from all registered MMO plugins

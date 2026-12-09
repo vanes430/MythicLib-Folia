@@ -1,5 +1,7 @@
 package io.lumine.mythic.lib.manager;
 
+import java.util.concurrent.ConcurrentHashMap;
+
 import io.lumine.mythic.lib.MythicLib;
 import io.lumine.mythic.lib.UtilityMethods;
 import io.lumine.mythic.lib.api.event.AttackUnregisteredEvent;
@@ -55,7 +57,7 @@ public class DamageManager extends Module {
      * I switched back to using a weak hash map to save the current attack
      * metadata for a mob. Weak hash maps are great for garbage collection.
      */
-    private final Map<UUID, AttackMetadata> attackMetadatas = new WeakHashMap<>();
+    private final Map<UUID, AttackMetadata> attackMetadatas = new ConcurrentHashMap<>();
 
     @ModuleListener
     @SuppressWarnings("unused")

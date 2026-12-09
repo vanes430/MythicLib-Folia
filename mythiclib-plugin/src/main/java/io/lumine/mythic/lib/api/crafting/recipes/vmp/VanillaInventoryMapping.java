@@ -1,5 +1,9 @@
 package io.lumine.mythic.lib.api.crafting.recipes.vmp;
 
+import java.util.concurrent.ConcurrentHashMap;
+
+import java.util.Map;
+
 import io.lumine.mythic.lib.MythicLib;
 import io.lumine.mythic.lib.api.crafting.ingredients.MythicBlueprintInventory;
 import io.lumine.mythic.lib.api.crafting.ingredients.MythicRecipeInventory;
@@ -711,7 +715,7 @@ public abstract class VanillaInventoryMapping {
     //endregion
 
     //region Managing Section
-    @NotNull static HashMap<InventoryType, VanillaInventoryMapping> vanillaMappings = new HashMap<>();
+    @NotNull static Map<InventoryType, VanillaInventoryMapping> vanillaMappings = new ConcurrentHashMap<>();
     @NotNull static ArrayList<VanillaInventoryMapping> customInventoryMappings = new ArrayList<>();
     /**
      * Registers all vanilla mappings so that they can be found anywhere.

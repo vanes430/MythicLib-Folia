@@ -1,5 +1,7 @@
 package io.lumine.mythic.lib.manager;
 
+import java.util.concurrent.ConcurrentHashMap;
+
 import io.lumine.mythic.lib.MythicLib;
 import io.lumine.mythic.lib.UtilityMethods;
 import io.lumine.mythic.lib.module.MMOPlugin;
@@ -82,16 +84,16 @@ import java.util.logging.Level;
  */
 @ModuleInfo(key = "skills")
 public class SkillManager extends Module {
-    private final Map<String, Function<ConfigObject, Mechanic>> mechanics = new HashMap<>();
-    private final Map<String, Function<ConfigObject, Condition>> conditions = new HashMap<>();
-    private final Map<String, Function<ConfigObject, EntityTargeter>> entityTargets = new HashMap<>();
-    private final Map<String, Function<ConfigObject, LocationTargeter>> locationTargets = new HashMap<>();
+    private final Map<String, Function<ConfigObject, Mechanic>> mechanics = new ConcurrentHashMap<>();
+    private final Map<String, Function<ConfigObject, Condition>> conditions = new ConcurrentHashMap<>();
+    private final Map<String, Function<ConfigObject, EntityTargeter>> entityTargets = new ConcurrentHashMap<>();
+    private final Map<String, Function<ConfigObject, LocationTargeter>> locationTargets = new ConcurrentHashMap<>();
 
     /**
      * Registered custom scripts. In fact they have as much information
      * as a skill handler but they are not yet a skill handler
      */
-    private final Map<String, Script> scripts = new HashMap<>();
+    private final Map<String, Script> scripts = new ConcurrentHashMap<>();
 
     /**
      * All registered skill handlers accessible by any external plugins. This uncludes:
@@ -100,10 +102,10 @@ public class SkillManager extends Module {
      * - custom Fabled skill handlers
      * - custom ML skill handlers
      */
-    private final Map<String, SkillHandler<?>> handlers = new HashMap<>();
+    private final Map<String, SkillHandler<?>> handlers = new ConcurrentHashMap<>();
 
-    private final Map<String, Class<? extends SkillHandler<?>>> builtInSkillHandlerTypes = new HashMap<>();
-    private final Map<String, SkillHandlerSource> skillHandlerSources = new HashMap<>();
+    private final Map<String, Class<? extends SkillHandler<?>>> builtInSkillHandlerTypes = new ConcurrentHashMap<>();
+    private final Map<String, SkillHandlerSource> skillHandlerSources = new ConcurrentHashMap<>();
 
     private boolean registration = true;
 

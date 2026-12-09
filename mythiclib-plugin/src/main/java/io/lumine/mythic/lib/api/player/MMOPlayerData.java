@@ -1,5 +1,7 @@
 package io.lumine.mythic.lib.api.player;
 
+import java.util.concurrent.ConcurrentHashMap;
+
 import io.lumine.mythic.lib.MythicLib;
 import io.lumine.mythic.lib.UtilityMethods;
 import io.lumine.mythic.lib.api.stat.StatMap;
@@ -573,7 +575,7 @@ public class MMOPlayerData {
 
     //region Static methods
 
-    private static final Map<UUID, MMOPlayerData> PLAYER_DATA = new WeakHashMap<>();
+    private static final Map<UUID, MMOPlayerData> PLAYER_DATA = new ConcurrentHashMap<>();
 
     /**
      * Called everytime a player enters the server. If the
@@ -685,7 +687,9 @@ public class MMOPlayerData {
      * checked frequently to avoid player memory leaks.
      */
     public static void flushOfflinePlayerData() {
-        PLAYER_DATA.values().removeIf(MMOPlayerData::isTimedOut);
+        PLAYER_DATA.forEach((uuid, data) -> {
+            if (data.isTimedOut()) PLAYER_DATA.remove(uuid, data);
+        });
     }
 
     //endregion

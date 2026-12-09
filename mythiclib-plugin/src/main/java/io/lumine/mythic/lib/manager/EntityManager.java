@@ -1,5 +1,9 @@
 package io.lumine.mythic.lib.manager;
 
+import java.util.concurrent.ConcurrentHashMap;
+
+import java.util.Collections;
+
 import io.lumine.mythic.lib.MythicLib;
 import io.lumine.mythic.lib.api.event.fake.DamageCheckEvent;
 import io.lumine.mythic.lib.comp.interaction.InteractionType;
@@ -19,7 +23,7 @@ import java.util.Set;
 
 @ModuleInfo(key = "entities")
 public class EntityManager extends Module {
-    private final Set<RelationshipHandler> relHandlers = new HashSet<>();
+    private final Set<RelationshipHandler> relHandlers = Collections.newSetFromMap(new ConcurrentHashMap<>());
 
     public EntityManager(MythicLib plugin) {
         super(plugin);
@@ -118,7 +122,7 @@ public class EntityManager extends Module {
 
     //region Deprecated
 
-    private final Set<TargetRestriction> bcRestrictions = new HashSet<>();
+    private final Set<TargetRestriction> bcRestrictions = Collections.newSetFromMap(new ConcurrentHashMap<>());
 
     /**
      * See {@link TargetRestriction} for more information. This should be

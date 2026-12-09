@@ -1,5 +1,7 @@
 package io.lumine.mythic.lib.damage.mitigation;
 
+import java.util.Collections;
+
 import io.lumine.mythic.lib.MythicLib;
 import io.lumine.mythic.lib.api.event.AttackEvent;
 import io.lumine.mythic.lib.api.event.DamageMitigationEvent;
@@ -30,7 +32,7 @@ public class MitigationModule extends Module {
      * Using a linked hash map to preserve order
      * provided by the user in the config file
      */
-    private final Map<String, MitigationType> registry = new LinkedHashMap<>();
+    private final Map<String, MitigationType> registry = Collections.synchronizedMap(new LinkedHashMap<>());
 
     @ModuleListener
     final ListenerToggle mainListener = new ListenerToggle(this, InternalListener::new);
@@ -90,7 +92,11 @@ public class MitigationModule extends Module {
                 return SkillMetadata.of(playerData, EquipmentSlot.MAIN_HAND, playerData.getPlayer().getLocation(), attacker, null, event.getAttack(), null, event);
             });
 
-            for (var type : MitigationModule.this.registry.values()) {
+            final java.util.List<MitigationType> mitigationTypes;
+            synchronized (MitigationModule.this.registry) {
+                mitigationTypes = new java.util.ArrayList<>(MitigationModule.this.registry.values());
+            }
+            for (var type : mitigationTypes) {
 
                 // Pre-damage script
                 if (type.preDamage() != null && !type.preDamage().cast(lazySkillMeta.get()).isSuccessful()) continue;

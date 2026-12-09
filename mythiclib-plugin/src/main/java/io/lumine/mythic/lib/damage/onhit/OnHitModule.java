@@ -1,5 +1,7 @@
 package io.lumine.mythic.lib.damage.onhit;
 
+import java.util.Collections;
+
 import io.lumine.mythic.lib.MythicLib;
 import io.lumine.mythic.lib.api.event.OnHitEffectEvent;
 import io.lumine.mythic.lib.api.event.PlayerAttackEvent;
@@ -28,7 +30,7 @@ public class OnHitModule extends Module {
      * Using a linked hash map to preserve order
      * provided by the user in the config file
      */
-    private final Map<String, OnHitEffect> registry = new LinkedHashMap<>();
+    private final Map<String, OnHitEffect> registry = Collections.synchronizedMap(new LinkedHashMap<>());
 
     @ModuleListener
     final ListenerToggle mainListener = new ListenerToggle(this, InternalListener::new);
@@ -83,7 +85,11 @@ public class OnHitModule extends Module {
             // Only transform it to a raw value after cooldown check
             final var lazySkillMeta = SkillMetadata.lazyOf(event);
 
-            for (var effect : OnHitModule.this.registry.values()) {
+            final java.util.List<OnHitEffect> onHitEffects;
+            synchronized (OnHitModule.this.registry) {
+                onHitEffects = new java.util.ArrayList<>(OnHitModule.this.registry.values());
+            }
+            for (var effect : onHitEffects) {
 
                 // Predamage script
                 if (effect.preAttack() != null && !effect.preAttack().cast(lazySkillMeta.get()).isSuccessful()) continue;

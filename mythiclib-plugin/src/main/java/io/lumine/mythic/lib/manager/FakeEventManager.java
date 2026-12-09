@@ -1,5 +1,9 @@
 package io.lumine.mythic.lib.manager;
 
+import java.util.concurrent.CopyOnWriteArrayList;
+
+import java.util.concurrent.ConcurrentHashMap;
+
 import io.lumine.mythic.lib.api.event.fake.FakeBlockBreakEvent;
 import io.lumine.mythic.lib.api.event.fake.FakeEntityDamageByEntityEvent;
 import io.lumine.mythic.lib.api.event.fake.FakeEventCaller;
@@ -15,7 +19,7 @@ import java.util.List;
 import java.util.Map;
 
 public class FakeEventManager {
-    private final Map<Class<?>, List<FakeEventCaller>> callers = new HashMap<>();
+    private final Map<Class<?>, List<FakeEventCaller>> callers = new ConcurrentHashMap<>();
 
     public FakeEventManager() {
 
@@ -34,7 +38,7 @@ public class FakeEventManager {
     public <E extends Event> void registerFakeEventCaller(Class<E> eventClass, @NotNull FakeEventCaller<E> caller) {
         Validate.notNull(eventClass, "Event class cannot be null");
         Validate.notNull(caller, "Fake event caller cannot be null");
-        this.callers.computeIfAbsent(eventClass, unused -> new ArrayList<>()).add(caller);
+        this.callers.computeIfAbsent(eventClass, unused -> new CopyOnWriteArrayList<>()).add(caller);
     }
 
     public boolean isFake(@NotNull Event event) {

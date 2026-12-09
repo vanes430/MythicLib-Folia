@@ -1,5 +1,7 @@
 package io.lumine.mythic.lib.manager;
 
+import java.util.concurrent.ConcurrentHashMap;
+
 import io.lumine.mythic.lib.MythicLib;
 import io.lumine.mythic.lib.UtilityMethods;
 import io.lumine.mythic.lib.api.player.MMOPlayerData;
@@ -28,12 +30,12 @@ import java.util.logging.Level;
 
 @ModuleInfo(key = "stats")
 public class StatManager extends Module {
-    private final Map<String, StatHandler> handlers = new HashMap<>();
+    private final Map<String, StatHandler> handlers = new ConcurrentHashMap<>();
 
     /**
      * Cached values for MMOProfiles
      */
-    private final Map<org.bukkit.attribute.Attribute, Double> vanillaDefaultBaseValues = new HashMap<>();
+    private final Map<org.bukkit.attribute.Attribute, Double> vanillaDefaultBaseValues = new ConcurrentHashMap<>();
 
     private boolean statsLoaded;
 

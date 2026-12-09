@@ -1,5 +1,7 @@
 package io.lumine.mythic.lib.damage.indicator;
 
+import java.util.concurrent.ConcurrentHashMap;
+
 import io.lumine.mythic.lib.MythicLib;
 import io.lumine.mythic.lib.UtilityMethods;
 import io.lumine.mythic.lib.api.event.AttackUnregisteredEvent;
@@ -41,7 +43,7 @@ import java.util.Map;
  */
 @ModuleInfo(key = "damage_indicators")
 public class DamageIndicators extends Module {
-    private final Map<DamageType, DamageTypeIcon> icons = new HashMap<>();
+    private final Map<DamageType, DamageTypeIcon> icons = new ConcurrentHashMap<>();
 
     private IndicatorConfig indicatorConfig;
     private boolean splitHolograms;

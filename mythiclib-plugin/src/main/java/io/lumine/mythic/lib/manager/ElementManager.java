@@ -1,5 +1,7 @@
 package io.lumine.mythic.lib.manager;
 
+import java.util.concurrent.ConcurrentHashMap;
+
 import io.lumine.mythic.lib.MythicLib;
 import io.lumine.mythic.lib.element.Element;
 import io.lumine.mythic.lib.module.MMOPlugin;
@@ -19,7 +21,7 @@ import java.util.logging.Level;
 
 @ModuleInfo(key = "elements")
 public class ElementManager extends Module {
-    private final Map<String, Element> mapped = new HashMap<>();
+    private final Map<String, Element> mapped = new ConcurrentHashMap<>();
 
     public ElementManager(MMOPlugin plugin) {
         super(plugin);

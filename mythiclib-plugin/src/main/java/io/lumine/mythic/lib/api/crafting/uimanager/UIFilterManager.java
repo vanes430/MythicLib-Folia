@@ -1,5 +1,9 @@
 package io.lumine.mythic.lib.api.crafting.uimanager;
 
+import java.util.concurrent.ConcurrentHashMap;
+
+import java.util.Map;
+
 import io.lumine.mythic.lib.MythicLib;
 import io.lumine.mythic.lib.api.crafting.uifilters.UIFilter;
 import io.lumine.mythic.lib.api.util.ui.FFPMythicLib;
@@ -31,7 +35,7 @@ public class UIFilterManager {
     /**
      * The HashMap where the UIFilters are linked to their keys
      */
-    private final static HashMap<String, UIFilter> loadedUIFilters = new HashMap<>();
+    private final static Map<String, UIFilter> loadedUIFilters = new ConcurrentHashMap<>();
 
     /**
      * Register your filter to work with every plugin.
