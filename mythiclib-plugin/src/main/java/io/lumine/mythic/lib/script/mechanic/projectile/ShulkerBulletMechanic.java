@@ -13,7 +13,6 @@ import org.bukkit.entity.EntityType;
 import org.bukkit.entity.ShulkerBullet;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
-import org.bukkit.scheduler.BukkitRunnable;
 import org.bukkit.util.Vector;
 import org.jetbrains.annotations.Nullable;
 
@@ -49,12 +48,12 @@ public class ShulkerBulletMechanic extends DirectionMechanic {
             this.bullet = bullet;
             this.skillMetadata = skillMetadata;
 
-            runTask(runnable -> runnable.runTaskTimer(MythicLib.plugin, 0, 1));
+            scheduleTask(0, 1);
         }
 
         @Override
-        protected @Nullable BukkitRunnable newTask() {
-            return new BukkitRunnable() {
+        protected @Nullable Runnable newTask() {
+            return new Runnable() {
                 @Override
                 public void run() {
                     if (bullet.isDead()) Handler.this.close();

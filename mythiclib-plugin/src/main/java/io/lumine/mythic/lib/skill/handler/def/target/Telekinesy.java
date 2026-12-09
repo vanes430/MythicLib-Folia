@@ -16,7 +16,6 @@ import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
-import org.bukkit.scheduler.BukkitRunnable;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -57,12 +56,12 @@ public class Telekinesy extends SkillHandler<TargetSkillResult> {
             f = force;
             this.duration = (long) (20 * duration);
 
-            runTask(r -> r.runTaskTimer(MythicLib.plugin, 0, 1));
+            scheduleTask(0, 1);
         }
 
         @Override
-        protected @Nullable BukkitRunnable newTask() {
-            return new BukkitRunnable() {
+        protected @Nullable Runnable newTask() {
+            return new Runnable() {
                 @Override
                 public void run() {
                     if (entity.isDead() || j++ >= duration) {

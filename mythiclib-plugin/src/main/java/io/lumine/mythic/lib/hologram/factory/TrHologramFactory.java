@@ -19,12 +19,6 @@ import java.util.List;
  */
 public class TrHologramFactory implements HologramFactory {
 
-  /*  public void displayIndicator(final Location loc, final String format, final Player player) {
-        Hologram hologram = TrHologramAPI.builder(loc)
-                .append(format)
-                .build();
-        Bukkit.getScheduler().scheduleSyncDelayedTask(MythicLib.plugin, hologram::destroy, 20L);
-    }*/
 
     @NotNull
     public Hologram newHologram(@NotNull Location loc, @NotNull List<String> lines) {

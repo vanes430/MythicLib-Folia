@@ -10,7 +10,8 @@ import org.bukkit.Location;
 import org.bukkit.Particle;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.LivingEntity;
-import org.bukkit.scheduler.BukkitRunnable;
+import io.papermc.paper.threadedregions.scheduler.ScheduledTask;
+import org.bukkit.Bukkit;
 import org.jetbrains.annotations.NotNull;
 
 @BuiltinSkillHandler(mods = {"duration"})
@@ -40,7 +41,8 @@ public class Burn extends SkillHandler<TargetSkillResult> {
     }
 
     private void playParticleEffect(Location loc) {
-        new BukkitRunnable() {
+        ScheduledTask[] task = new ScheduledTask[1];
+        Runnable body = new Runnable() {
             double y = 0;
 
             public void run() {
@@ -52,8 +54,9 @@ public class Burn extends SkillHandler<TargetSkillResult> {
                         loc.getWorld().spawnParticle(Particle.FLAME, loc1, 0);
                     }
                 }
-                if (y >= 1.7) cancel();
+                if (y >= 1.7 && task[0] != null) task[0].cancel();
             }
-        }.runTaskTimer(MythicLib.plugin, 0, 1);
+        };
+        task[0] = Bukkit.getRegionScheduler().runAtFixedRate(MythicLib.plugin, loc, scheduled -> body.run(), 1, 1);
     }
 }

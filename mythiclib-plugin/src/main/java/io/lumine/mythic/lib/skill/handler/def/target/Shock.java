@@ -12,7 +12,8 @@ import org.bukkit.Location;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
-import org.bukkit.scheduler.BukkitRunnable;
+import io.papermc.paper.threadedregions.scheduler.ScheduledTask;
+import org.bukkit.Bukkit;
 import org.jetbrains.annotations.NotNull;
 
 @BuiltinSkillHandler(mods = {"duration"})
@@ -36,18 +37,23 @@ public class Shock extends SkillHandler<TargetSkillResult> {
         target.getWorld().playSound(target.getLocation(), Sounds.ENTITY_ZOMBIE_PIGMAN_ANGRY, 1, 2);
         playParticleEffect(target.getLocation(), Math.toRadians(caster.getEyeLocation().getYaw() - 90));
 
-        new BukkitRunnable() {
+        ScheduledTask[] task = new ScheduledTask[1];
+        Runnable body = new Runnable() {
             int ti = 0;
 
             public void run() {
-                if (ti++ > (duration * 10) || target.isDead()) cancel();
-                else target.playEffect(EntityEffect.HURT);
+                if (ti++ > (duration * 10) || target.isDead()) {
+                    if (task[0] != null) task[0].cancel();
+                } else target.playEffect(EntityEffect.HURT);
             }
-        }.runTaskTimer(MythicLib.plugin, 0, 2);
+        };
+        task[0] = target.getScheduler().runAtFixedRate(MythicLib.plugin, scheduled -> body.run(), () -> {
+        }, 1, 2);
     }
 
     private void playParticleEffect(Location loc, double startingAngle) {
-        new BukkitRunnable() {
+        ScheduledTask[] task = new ScheduledTask[1];
+        Runnable body = new Runnable() {
             double ti = startingAngle;
 
             public void run() {
@@ -56,8 +62,9 @@ public class Shock extends SkillHandler<TargetSkillResult> {
                     loc.getWorld().spawnParticle(VParticle.LARGE_SMOKE.get(), loc.clone().add(Math.cos(ti), 1, Math.sin(ti)), 0);
                 }
 
-                if (ti >= Math.PI * 2 + startingAngle) cancel();
+                if (ti >= Math.PI * 2 + startingAngle && task[0] != null) task[0].cancel();
             }
-        }.runTaskTimer(MythicLib.plugin, 0, 1);
+        };
+        task[0] = Bukkit.getRegionScheduler().runAtFixedRate(MythicLib.plugin, loc, scheduled -> body.run(), 1, 1);
     }
 }

@@ -27,7 +27,7 @@ public class NoProfileHandler implements ProfileHandler {
     @Override
     public void onStartup() {
         // TODO improve implementation
-        Bukkit.getScheduler().runTaskLater(MythicLib.plugin, () -> {
+        Bukkit.getGlobalRegionScheduler().runDelayed(MythicLib.plugin, task -> {
             MMOPlayerData.getLoaded().forEach(data -> data.chooseProfile(null, SessionUpdateReason.LOGIN));
         }, 20);
     }

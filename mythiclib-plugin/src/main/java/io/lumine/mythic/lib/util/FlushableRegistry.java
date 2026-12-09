@@ -5,7 +5,7 @@ import io.lumine.mythic.lib.util.lang3.Validate;
 import org.bukkit.Bukkit;
 import org.bukkit.event.HandlerList;
 import org.bukkit.event.Listener;
-import org.bukkit.scheduler.BukkitRunnable;
+import io.papermc.paper.threadedregions.scheduler.ScheduledTask;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.HashMap;
@@ -31,13 +31,7 @@ public class FlushableRegistry<K, V> implements Closeable, Listener {
     private final BiPredicate<K, V> condition;
     private final long period;
 
-    private final BukkitRunnable flushRunnable = new BukkitRunnable() {
-
-        @Override
-        public void run() {
-            registry.entrySet().removeIf(next -> condition.test(next.getKey(), next.getValue()));
-        }
-    };
+    private final ScheduledTask flushTask;
 
     private boolean open = true;
 
@@ -45,7 +39,9 @@ public class FlushableRegistry<K, V> implements Closeable, Listener {
         this.condition = condition;
         this.period = period;
 
-        flushRunnable.runTaskTimer(MythicLib.plugin, period, period);
+        this.flushTask = Bukkit.getGlobalRegionScheduler().runAtFixedRate(MythicLib.plugin,
+                task -> registry.entrySet().removeIf(next -> condition.test(next.getKey(), next.getValue())),
+                Math.max(1, period), Math.max(1, period));
         Bukkit.getPluginManager().registerEvents(this, MythicLib.plugin);
     }
 
@@ -67,7 +63,7 @@ public class FlushableRegistry<K, V> implements Closeable, Listener {
         Validate.isTrue(open, "Registry already closed");
         open = false;
 
-        flushRunnable.cancel();
+        flushTask.cancel();
         registry.clear();
         HandlerList.unregisterAll(this);
     }

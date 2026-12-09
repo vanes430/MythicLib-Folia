@@ -59,7 +59,13 @@ public class MechanicQueue {
 
             // Schedule delayed execution of next mechanic
             if (mechanic instanceof DelayMechanic) {
-                Bukkit.getScheduler().scheduleSyncDelayedTask(MythicLib.plugin, this::next, ((DelayMechanic) mechanic).getDelay(meta));
+                long delay = Math.max(1, ((DelayMechanic) mechanic).getDelay(meta));
+                var casterPlayer = meta.getCaster().getPlayer();
+                if (casterPlayer != null)
+                    casterPlayer.getScheduler().runDelayed(MythicLib.plugin, task -> next(), () -> {
+                    }, delay);
+                else
+                    Bukkit.getGlobalRegionScheduler().runDelayed(MythicLib.plugin, task -> next(), delay);
                 return false;
             }
 

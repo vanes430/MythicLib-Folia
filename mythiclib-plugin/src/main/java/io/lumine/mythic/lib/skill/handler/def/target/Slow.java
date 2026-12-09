@@ -14,7 +14,8 @@ import org.bukkit.Particle;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.potion.PotionEffect;
-import org.bukkit.scheduler.BukkitRunnable;
+import io.papermc.paper.threadedregions.scheduler.ScheduledTask;
+import org.bukkit.Bukkit;
 import org.jetbrains.annotations.NotNull;
 
 @BuiltinSkillHandler(mods = {"duration", "amplifier"})
@@ -40,12 +41,13 @@ public class Slow extends SkillHandler<TargetSkillResult> {
     }
 
     private void playParticleEffect(Location loc) {
-        new BukkitRunnable() {
+        ScheduledTask[] task = new ScheduledTask[1];
+        Runnable body = new Runnable() {
             double ti = 0;
 
             public void run() {
                 ti += Math.PI / 10;
-                if (ti >= Math.PI * 2) cancel();
+                if (ti >= Math.PI * 2 && task[0] != null) task[0].cancel();
 
                 for (double j = 0; j < Math.PI * 2; j += Math.PI)
                     for (double r = 0; r < .7; r += .1)
@@ -54,6 +56,7 @@ public class Slow extends SkillHandler<TargetSkillResult> {
                                 1, new Particle.DustOptions(Color.WHITE, 1));
 
             }
-        }.runTaskTimer(MythicLib.plugin, 0, 1);
+        };
+        task[0] = Bukkit.getRegionScheduler().runAtFixedRate(MythicLib.plugin, loc, scheduled -> body.run(), 1, 1);
     }
 }

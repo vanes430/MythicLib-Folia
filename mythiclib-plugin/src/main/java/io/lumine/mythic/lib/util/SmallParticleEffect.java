@@ -4,9 +4,11 @@ import io.lumine.mythic.lib.MythicLib;
 import org.bukkit.Location;
 import org.bukkit.Particle;
 import org.bukkit.entity.Entity;
-import org.bukkit.scheduler.BukkitRunnable;
+import io.papermc.paper.threadedregions.scheduler.ScheduledTask;
+import org.bukkit.Bukkit;
 
-public class SmallParticleEffect extends BukkitRunnable {
+public class SmallParticleEffect implements Runnable {
+    private ScheduledTask task;
     private final Location loc;
     private final Particle particle;
     private final double r;
@@ -22,11 +24,12 @@ public class SmallParticleEffect extends BukkitRunnable {
         this.particle = particle;
         this.r = r;
 
-        runTaskTimer(MythicLib.plugin, 0, 1);
+        this.task = Bukkit.getRegionScheduler().runAtFixedRate(MythicLib.plugin, loc, scheduled -> run(), 1, 1);
     }
 
+    @Override
     public void run() {
-        if (t > Math.PI * 2) cancel();
+        if (t > Math.PI * 2 && task != null) task.cancel();
 
         for (int k = 0; k < 3; k++) {
             t += Math.PI / 10;

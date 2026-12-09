@@ -4,7 +4,6 @@ import io.lumine.mythic.lib.MythicLib;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.inventory.meta.ItemMeta;
-import org.bukkit.scheduler.BukkitRunnable;
 import org.jetbrains.annotations.NotNull;
 
 import java.awt.*;
@@ -61,16 +60,7 @@ public class AdventureUtils {
      * @param runnable The task to run.
      */
     public static void runAsync(Runnable runnable) {
-        if (!Bukkit.isPrimaryThread()) {
-            runnable.run();
-            return;
-        }
-        new BukkitRunnable() {
-            @Override
-            public void run() {
-                runnable.run();
-            }
-        }.runTaskAsynchronously(MythicLib.plugin);
+        Bukkit.getAsyncScheduler().runNow(MythicLib.plugin, task -> runnable.run());
     }
 
     /**
@@ -81,19 +71,14 @@ public class AdventureUtils {
      * @return A completable future containing the result.
      */
     public static <U> CompletableFuture<U> supplyAsync(Supplier<U> supplier) {
-        if (!Bukkit.isPrimaryThread())
-            return CompletableFuture.completedFuture(supplier.get());
         CompletableFuture<U> future = new CompletableFuture<>();
-        new BukkitRunnable() {
-            @Override
-            public void run() {
-                try {
-                    future.complete(supplier.get());
-                } catch (Exception e) {
-                    future.completeExceptionally(e);
-                }
+        Bukkit.getAsyncScheduler().runNow(MythicLib.plugin, task -> {
+            try {
+                future.complete(supplier.get());
+            } catch (Exception e) {
+                future.completeExceptionally(e);
             }
-        }.runTaskAsynchronously(MythicLib.plugin);
+        });
         return future;
     }
 

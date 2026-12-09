@@ -11,26 +11,26 @@ public class Tasks {
 
     /**
      * Prefer using this method over {@link CompletableFuture#runAsync(Runnable)}
-     * as using Bukkit scheduler to manage other threads is always preferable
-     * over the default Java concurrent package. This notably fixes MMOCore#971
-     * and seems to introduce less concurrency issues.
+     * as using the Folia async scheduler to manage other threads is always
+     * preferable over the default Java concurrent package. This notably
+     * fixes MMOCore#971 and seems to introduce less concurrency issues.
      * <p>
      * Unlike the Java method, this method does print out stack traces in the
      * server console in case of exceptions or errors.
      *
      * @param runnable Task to execute async
-     * @return Future that will be completed inside an async Bukkit task
+     * @return Future that will be completed inside an async Folia task
      */
     @NotNull
     public static CompletableFuture<Void> runAsync(@NotNull Plugin plugin, @NotNull Runnable runnable) {
         final var future = new CompletableFuture<Void>();
-        Bukkit.getScheduler().runTaskAsynchronously(plugin, task -> {
+        Bukkit.getAsyncScheduler().runNow(plugin, task -> {
 
             // Execute task
             try {
                 runnable.run();
             } catch (Throwable throwable) {
-                Bukkit.getScheduler().runTask(plugin, () -> {
+                Bukkit.getGlobalRegionScheduler().execute(plugin, () -> {
                     plugin.getLogger().info("Error caught on async thread:");
                     throwable.printStackTrace();
                 });
@@ -43,14 +43,10 @@ public class Tasks {
     }
 
     /**
-     * Runs the provided runnable on the main server thread. If the calling
-     * thread is the server thread, it is executed instantly. Therefore, this
-     * method does not guarantee that the provided runnable will run on the
-     * next server tick.
+     * Runs the provided runnable on the global region thread.
      */
     public static void runSync(@NotNull Plugin plugin, @NotNull Runnable runnable) {
-        if (Bukkit.isPrimaryThread()) runnable.run();
-        else Bukkit.getScheduler().runTask(plugin, runnable);
+        Bukkit.getGlobalRegionScheduler().execute(plugin, runnable);
     }
 
     /**

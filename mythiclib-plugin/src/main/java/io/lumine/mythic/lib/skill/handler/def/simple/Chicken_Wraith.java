@@ -15,7 +15,6 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.player.PlayerEggThrowEvent;
-import org.bukkit.scheduler.BukkitRunnable;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -53,12 +52,12 @@ public class Chicken_Wraith extends SkillHandler<SimpleSkillResult> {
 
             this.caster = skillMeta.getCaster().getPlayer();
 
-            runTask(runnable -> runnable.runTaskTimer(MythicLib.plugin, 0, 2));
+            scheduleTask(0, 2);
         }
 
         @Override
-        protected @Nullable BukkitRunnable newTask() {
-            return new BukkitRunnable() {
+        protected @Nullable Runnable newTask() {
+            return new Runnable() {
                 int j = 0;
 
                 public void run() {

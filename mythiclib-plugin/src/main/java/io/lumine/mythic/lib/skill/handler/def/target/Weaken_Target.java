@@ -21,7 +21,8 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDamageEvent.DamageCause;
 import org.bukkit.event.player.PlayerItemConsumeEvent;
 import org.bukkit.inventory.ItemStack;
-import org.bukkit.scheduler.BukkitRunnable;
+import io.papermc.paper.threadedregions.scheduler.ScheduledTask;
+import org.bukkit.Bukkit;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.HashMap;
@@ -58,19 +59,22 @@ public class Weaken_Target extends SkillHandler<TargetSkillResult> implements Li
     }
 
     private void playParticleEffect(Entity target, double duration) {
-        new BukkitRunnable() {
+        ScheduledTask[] task = new ScheduledTask[1];
+        Runnable body = new Runnable() {
             final long expire = System.currentTimeMillis() + (long) (duration * 1000);
 
             public void run() {
                 if (!markedEntities.containsKey(target.getUniqueId()) || expire < System.currentTimeMillis()) {
-                    cancel();
+                    if (task[0] != null) task[0].cancel();
                     return;
                 }
 
                 for (double j = 0; j < Math.PI * 2; j += Math.PI / 18)
                     target.getWorld().spawnParticle(VParticle.SMOKE.get(), target.getLocation().clone().add(Math.cos(j) * .7, .1, Math.sin(j) * .7), 0);
             }
-        }.runTaskTimer(MythicLib.plugin, 0, 20);
+        };
+        task[0] = target.getScheduler().runAtFixedRate(MythicLib.plugin, scheduled -> body.run(), () -> {
+        }, 1, 20);
     }
 
     @EventHandler
@@ -100,7 +104,8 @@ public class Weaken_Target extends SkillHandler<TargetSkillResult> implements Li
     }
 
     private void playWeakenEffect(Location loc) {
-        new BukkitRunnable() {
+        ScheduledTask[] task = new ScheduledTask[1];
+        Runnable body = new Runnable() {
             double y = 0;
 
             public void run() {
@@ -113,8 +118,9 @@ public class Weaken_Target extends SkillHandler<TargetSkillResult> implements Li
                                         Math.sin(y * Math.PI + (k * Math.PI * 2 / 3)) * (3 - y) / 2.5),
                                 1, new Particle.DustOptions(Color.BLACK, 1));
                 }
-                if (y > 3) cancel();
+                if (y > 3 && task[0] != null) task[0].cancel();
             }
-        }.runTaskTimer(MythicLib.plugin, 0, 1);
+        };
+        task[0] = Bukkit.getRegionScheduler().runAtFixedRate(MythicLib.plugin, loc, scheduled -> body.run(), 1, 1);
     }
 }

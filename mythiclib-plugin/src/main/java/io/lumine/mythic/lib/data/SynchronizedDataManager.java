@@ -80,8 +80,8 @@ public abstract class SynchronizedDataManager<H extends SynchronizedDataHolder, 
             //UtilityMethods.debug(owning, "Data", "Applying database migrations...");
             this.database.setup();
 
-            Bukkit.getScheduler().runTaskAsynchronously(owning, saveQueue);
-            Bukkit.getScheduler().runTaskAsynchronously(owning, loadQueue);
+            Bukkit.getAsyncScheduler().runNow(owning, task -> saveQueue.run());
+            Bukkit.getAsyncScheduler().runNow(owning, task -> loadQueue.run());
             UtilityMethods.debug(owning, "Data", "Database ready");
         });
     }

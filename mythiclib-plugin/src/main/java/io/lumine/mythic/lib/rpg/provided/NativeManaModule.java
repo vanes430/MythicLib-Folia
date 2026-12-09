@@ -17,14 +17,21 @@ public class NativeManaModule implements ManaModule {
 
         // Register loop for natural mana and stamina regeneration
         // Wait a few seconds after server startup
-        Bukkit.getScheduler().runTaskTimer(MythicLib.plugin, this::tickOnlinePlayers, 5 * 20L, period);
+        Bukkit.getGlobalRegionScheduler().runAtFixedRate(MythicLib.plugin, task -> tickOnlinePlayers(), 5 * 20L, period);
     }
 
     private void tickOnlinePlayers() {
-        MMOPlayerData.forEachPlaying(player -> {
+        MMOPlayerData.forEachPlaying(data -> {
+            var onlinePlayer = data.getPlayer();
+            if (onlinePlayer == null) return;
+            onlinePlayer.getScheduler().run(MythicLib.plugin, scheduled -> tickOnlinePlayer(data), () -> {
+            });
+        });
+    }
+
+    private void tickOnlinePlayer(MMOPlayerData player) {
             player.getResources().giveMana(player.getStatMap().getStat(SharedStat.MANA_REGENERATION) * regenCoefficient, ResourceUpdateReason.REGENERATION);
             player.getResources().giveStamina(player.getStatMap().getStat(SharedStat.STAMINA_REGENERATION) * regenCoefficient, ResourceUpdateReason.REGENERATION);
-        });
     }
 
     @Override

@@ -290,13 +290,23 @@ public class MythicLib extends MMOPlugin {
         getProfileHandler().onStartup();
 
         // Periodically flush temporary player data (1 hour)
-        Bukkit.getScheduler().runTaskTimer(this, MMOPlayerData::flushOfflinePlayerData, 20 * 60 * 60, 20 * 60 * 60);
+        Bukkit.getGlobalRegionScheduler().runAtFixedRate(this, task -> MMOPlayerData.flushOfflinePlayerData(), 20 * 60 * 60, 20 * 60 * 60);
 
-        // Periodic tick for active players
-        Bukkit.getScheduler().runTaskTimer(plugin, () -> MMOPlayerData.forEachPlaying(MMOPlayerData::tickPlaying), 5 * 20, 20);
+        // Periodic tick for active players (each tick runs on the player's own entity thread)
+        Bukkit.getGlobalRegionScheduler().runAtFixedRate(plugin, task -> MMOPlayerData.forEachPlaying(data -> {
+            var onlinePlayer = data.getPlayer();
+            if (onlinePlayer != null)
+                onlinePlayer.getScheduler().run(plugin, scheduled -> data.tickPlaying(), () -> {
+                });
+        }), 5 * 20, 20);
 
         // Other stuff
-        Bukkit.getScheduler().runTaskTimer(plugin, () -> MMOPlayerData.forEach(MMOPlayerData::tickOnline), 5 * 20, 5 * 20);
+        Bukkit.getGlobalRegionScheduler().runAtFixedRate(plugin, task -> MMOPlayerData.forEach(data -> {
+            var onlinePlayer = data.getPlayer();
+            if (onlinePlayer != null)
+                onlinePlayer.getScheduler().run(plugin, scheduled -> data.tickOnline(), () -> {
+                });
+        }), 5 * 20, 5 * 20);
     }
 
     public void reload() {

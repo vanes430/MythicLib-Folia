@@ -26,14 +26,16 @@ public class BukkitHologramFactory implements HologramFactory /*, Listener*/ {
         Validate.isTrue(MythicLib.plugin.getVersion().isAbove(1, 19, 4), "Text displays are only available on 1.19.4+");
         //Bukkit.getPluginManager().registerEvents(this, MythicLib.plugin);
 
-        Bukkit.getScheduler().runTaskLater(MythicLib.plugin, this::clearPreviousEntities, 20L);
+        Bukkit.getGlobalRegionScheduler().runDelayed(MythicLib.plugin, task -> clearPreviousEntities(), 20L);
     }
 
     private void clearPreviousEntities() {
         // Safeguard in case of server crash
         for (var world : Bukkit.getWorlds())
             for (var display : world.getEntitiesByClasses(TextDisplay.class))
-                if (display.getPersistentDataContainer().has(PDC_KEY)) display.remove();
+                if (display.getPersistentDataContainer().has(PDC_KEY))
+                    display.getScheduler().run(MythicLib.plugin, task -> display.remove(), () -> {
+                    });
     }
 
     @NotNull

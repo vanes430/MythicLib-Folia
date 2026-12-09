@@ -22,7 +22,6 @@ import org.bukkit.event.entity.EntityDeathEvent;
 import org.bukkit.event.entity.ProjectileHitEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.metadata.FixedMetadataValue;
-import org.bukkit.scheduler.BukkitRunnable;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -106,7 +105,7 @@ public class ProjectileMetadata extends TemporaryHandler {
         // Trigger skills
         final var shouldTick = shouldTickProjectiles();
         if (shouldTick)
-            runTask(runnable -> runnable.runTaskTimer(MythicLib.plugin, 0, 1));
+            scheduleTask(0, 1);
 
         // Register
         projectile.setMetadata(METADATA_KEY, new FixedMetadataValue(MythicLib.plugin, this));
@@ -118,8 +117,8 @@ public class ProjectileMetadata extends TemporaryHandler {
     }
 
     @Override
-    protected @Nullable BukkitRunnable newTask() {
-        return new BukkitRunnable() {
+    protected @Nullable Runnable newTask() {
+        return new Runnable() {
 
             @Override
             public void run() {
@@ -186,7 +185,7 @@ public class ProjectileMetadata extends TemporaryHandler {
     public void unregisterOnHit(ProjectileHitEvent event) {
         if (event.getEntity().getEntityId() == entityId)
             // Close with delay to make sure skills are triggered on hit/land
-            Bukkit.getScheduler().runTask(MythicLib.plugin, this::close);
+            Bukkit.getGlobalRegionScheduler().execute(MythicLib.plugin, this::close);
     }
 
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)

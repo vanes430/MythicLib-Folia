@@ -23,7 +23,8 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
-import org.bukkit.scheduler.BukkitRunnable;
+import io.papermc.paper.threadedregions.scheduler.ScheduledTask;
+import org.bukkit.Bukkit;
 import org.bukkit.util.Vector;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -44,7 +45,7 @@ public class Shulker_Missile extends SkillHandler<VectorSkillResult> {
     public void whenCast(VectorSkillResult result, SkillMetadata skillMeta) {
         final Player caster = skillMeta.getCaster().getPlayer();
 
-        TemporaryHandler.timerTask(skillMeta.getCaster().getData(), 3, handler -> new BukkitRunnable() {
+        TemporaryHandler.timerTask(skillMeta.getCaster().getData(), 3, handler -> new Runnable() {
             double n = 0;
 
             public void run() {
@@ -79,12 +80,12 @@ public class Shulker_Missile extends SkillHandler<VectorSkillResult> {
             this.damage = damage;
             this.effectDuration = effectDuration;
 
-            runTask(runnable -> runnable.runTaskTimer(MythicLib.plugin, 0, 1));
+            scheduleTask(0, 1);
         }
 
         @Override
-        protected @Nullable BukkitRunnable newTask() {
-            return new BukkitRunnable() {
+        protected @Nullable Runnable newTask() {
+            return new Runnable() {
                 double ti = 0;
 
                 public void run() {
@@ -111,7 +112,8 @@ public class Shulker_Missile extends SkillHandler<VectorSkillResult> {
             final LivingEntity entity = (LivingEntity) event.getEntity();
             event.setDamage(damage);
 
-            new BukkitRunnable() {
+            ScheduledTask[] task = new ScheduledTask[1];
+            Runnable body = new Runnable() {
                 final Location loc = entity.getLocation();
                 double y = 0;
 
@@ -130,9 +132,10 @@ public class Shulker_Missile extends SkillHandler<VectorSkillResult> {
                             loc.getWorld().spawnParticle(VParticle.REDSTONE.get(), loc.clone().add(Math.cos(xz), y, Math.sin(xz)), 1, new Particle.DustOptions(Color.MAROON, 1));
                         }
                     }
-                    if (y >= 2) cancel();
+                    if (y >= 2 && task[0] != null) task[0].cancel();
                 }
-            }.runTaskTimer(MythicLib.plugin, 0, 1);
+            };
+            task[0] = Bukkit.getRegionScheduler().runAtFixedRate(MythicLib.plugin, entity.getLocation(), scheduled -> body.run(), 1, 1);
         }
     }
 }

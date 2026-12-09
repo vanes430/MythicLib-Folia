@@ -5,12 +5,14 @@ import io.lumine.mythic.lib.version.VParticle;
 import org.bukkit.Color;
 import org.bukkit.Location;
 import org.bukkit.Particle;
-import org.bukkit.scheduler.BukkitRunnable;
+import io.papermc.paper.threadedregions.scheduler.ScheduledTask;
+import org.bukkit.Bukkit;
 import org.bukkit.util.Vector;
 
 import java.util.function.Consumer;
 
-public class ParabolicProjectile extends BukkitRunnable {
+public class ParabolicProjectile implements Runnable {
+    private ScheduledTask task;
     private final Location target;
     private final Consumer<Location> display;
     private final Vector vec;
@@ -58,7 +60,7 @@ public class ParabolicProjectile extends BukkitRunnable {
         this.vec = vec;
         this.speed = Math.max(1, speed);
 
-        runTaskTimer(MythicLib.plugin, 0, 1);
+        this.task = Bukkit.getRegionScheduler().runAtFixedRate(MythicLib.plugin, loc, scheduled -> run(), 1, 1);
     }
 
     @Override
@@ -66,7 +68,7 @@ public class ParabolicProjectile extends BukkitRunnable {
         for (int k = 0; k < speed; k++) {
             if (j++ > 100 || loc.distanceSquared(target) < .8) {
                 end.run();
-                cancel();
+                if (task != null) task.cancel();
             }
 
             double c = Math.min(1, (double) j / 40);

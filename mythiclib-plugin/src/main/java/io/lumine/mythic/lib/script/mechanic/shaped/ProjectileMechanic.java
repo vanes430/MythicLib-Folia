@@ -11,7 +11,8 @@ import io.lumine.mythic.lib.util.lang3.Validate;
 import org.bukkit.FluidCollisionMode;
 import org.bukkit.Location;
 import org.bukkit.entity.Entity;
-import org.bukkit.scheduler.BukkitRunnable;
+import io.papermc.paper.threadedregions.scheduler.ScheduledTask;
+import org.bukkit.Bukkit;
 import org.bukkit.util.RayTraceResult;
 import org.bukkit.util.Vector;
 
@@ -72,7 +73,8 @@ public class ProjectileMechanic extends DirectionMechanic {
         final double projLifeSpan = lifeSpan.evaluate(meta);
         Validate.isTrue(projLifeSpan > 0, "Life span must be strictly positive (don't make it too low)");
 
-        new BukkitRunnable() {
+        ScheduledTask[] task = new ScheduledTask[1];
+        Runnable body = new Runnable() {
 
             // Register for hit entities
             final List<Integer> hitEntities = hitLimit > 1 ? new ArrayList<>() : null;
@@ -89,7 +91,7 @@ public class ProjectileMechanic extends DirectionMechanic {
 
             public void run() {
                 if (counter++ >= projLifeSpan) {
-                    cancel();
+                    if (task[0] != null) task[0].cancel();
                     return;
                 }
 
@@ -107,7 +109,7 @@ public class ProjectileMechanic extends DirectionMechanic {
 
                 if (onHitBlock != null && result.getHitBlock() != null) {
                     onHitBlock.cast(meta.clone(source, result.getHitPosition().toLocation(current.getWorld()), null));
-                    if (stopOnBlock) cancel();
+                    if (stopOnBlock) if (task[0] != null) task[0].cancel();
                 }
 
                 if (onHitEntity != null && result.getHitEntity() != null) {
@@ -115,11 +117,12 @@ public class ProjectileMechanic extends DirectionMechanic {
                     // Register entity hit
                     if (hitEntities != null && (hitEntities.size() + 1) < hitLimit) {
                         hitEntities.add(result.getHitEntity().getEntityId());
-                    } else cancel();
+                    } else if (task[0] != null) task[0].cancel();
 
                     onHitEntity.cast(meta.clone(source, result.getHitPosition().toLocation(current.getWorld()), result.getHitEntity()));
                 }
             }
-        }.runTaskTimer(MythicLib.plugin, 0, 1);
+        };
+        task[0] = Bukkit.getRegionScheduler().runAtFixedRate(MythicLib.plugin, source, scheduled -> body.run(), 1, 1);
     }
 }

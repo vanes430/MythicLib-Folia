@@ -10,6 +10,8 @@ import io.lumine.mythic.lib.skill.result.def.VectorSkillResult;
 import io.lumine.mythic.lib.util.TemporaryHandler;
 import io.lumine.mythic.lib.version.Sounds;
 import io.lumine.mythic.lib.version.VParticle;
+import io.papermc.paper.threadedregions.scheduler.ScheduledTask;
+import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Entity;
@@ -17,7 +19,6 @@ import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
-import org.bukkit.scheduler.BukkitRunnable;
 import org.bukkit.util.Vector;
 import org.jetbrains.annotations.NotNull;
 
@@ -45,7 +46,7 @@ public class Cursed_Beam extends SkillHandler<VectorSkillResult> {
         double duration = skillMeta.getParameter("duration");
 
         caster.getWorld().playSound(caster.getLocation(), Sounds.ENTITY_WITHER_SHOOT, 2, 2);
-        TemporaryHandler.timerTask(skillMeta.getCaster().getData(), 1, handler -> new BukkitRunnable() {
+        TemporaryHandler.timerTask(skillMeta.getCaster().getData(), 1, handler -> new Runnable() {
             final Vector dir = result.getTarget().multiply(.3);
             final Location loc = caster.getEyeLocation().clone();
             final double r = 0.4;
@@ -89,7 +90,8 @@ public class Cursed_Beam extends SkillHandler<VectorSkillResult> {
     }
 
     private void playHitEffect(Entity ent) {
-        new BukkitRunnable() {
+        ScheduledTask[] task = new ScheduledTask[1];
+        Runnable body = new Runnable() {
             final Location loc2 = ent.getLocation();
             double y = 0;
 
@@ -101,8 +103,9 @@ public class Cursed_Beam extends SkillHandler<VectorSkillResult> {
                         loc2.getWorld().spawnParticle(VParticle.WITCH.get(), loc2.clone().add(Math.cos(xz) * 2.5, y, Math.sin(xz) * 2.5), 0);
                     }
                 }
-                if (y >= 3) cancel();
+                if (y >= 3 && task[0] != null) task[0].cancel();
             }
-        }.runTaskTimer(MythicLib.plugin, 0, 1);
+        };
+        task[0] = Bukkit.getRegionScheduler().runAtFixedRate(MythicLib.plugin, ent.getLocation(), scheduled -> body.run(), 1, 1);
     }
 }

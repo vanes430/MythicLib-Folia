@@ -18,7 +18,6 @@ import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
-import org.bukkit.scheduler.BukkitRunnable;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -59,12 +58,12 @@ public class Human_Shield extends SkillHandler<TargetSkillResult> {
             this.duration = duration * 20;
             minimumHealthPercentage = low / 100;
 
-            runTask(r -> r.runTaskTimer(MythicLib.plugin, 0, 1));
+            scheduleTask(0, 1);
         }
 
         @Override
-        protected @Nullable BukkitRunnable newTask() {
-            return new BukkitRunnable() {
+        protected @Nullable Runnable newTask() {
+            return new Runnable() {
 
                 @Override
                 public void run() {

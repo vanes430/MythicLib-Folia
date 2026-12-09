@@ -44,7 +44,7 @@ public class BukkitFuture<T> {
     @NotNull
     public BukkitFuture<Void> thenAsync(Consumer<T> consumer) {
         return new BukkitFuture<>(plugin, wrapped.thenAccept(t -> {
-            Bukkit.getScheduler().runTaskAsynchronously(plugin, () -> {
+            Bukkit.getAsyncScheduler().runNow(plugin, task -> {
                 try {
                     consumer.accept(t);
                 } catch (Exception e) {
@@ -60,7 +60,7 @@ public class BukkitFuture<T> {
 
     public static <T> BukkitFuture<T> async(@NotNull Plugin plugin, @NotNull Supplier<T> supplier) {
         final BukkitFuture<T> future = new BukkitFuture<>(plugin);
-        Bukkit.getScheduler().runTaskAsynchronously(plugin, () -> {
+        Bukkit.getAsyncScheduler().runNow(plugin, task -> {
             try {
                 T result = supplier.get();
                 future.complete(result);

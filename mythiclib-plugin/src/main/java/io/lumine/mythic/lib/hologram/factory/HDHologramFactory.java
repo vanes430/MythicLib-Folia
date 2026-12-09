@@ -20,13 +20,6 @@ import java.util.List;
  */
 public class HDHologramFactory implements HologramFactory {
 
-   /* public void displayIndicator(Location loc, String format, Player player) {
-        Hologram hologram = HologramsAPI.createHologram(MythicLib.plugin, loc);
-        hologram.appendTextLine(format);
-        if (player != null)
-            hologram.getVisibilityManager().hideTo(player);
-        Bukkit.getScheduler().scheduleSyncDelayedTask(MythicLib.plugin, hologram::delete, 20);
-    }*/
 
     @NotNull
     public Hologram newHologram(@NotNull Location loc, @NotNull List<String> lines) {

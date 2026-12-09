@@ -18,7 +18,6 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.EntityTargetEvent;
-import org.bukkit.scheduler.BukkitRunnable;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -70,12 +69,12 @@ public class Shadow_Veil extends SkillHandler<SimpleSkillResult> {
             this.loc = player.getLocation();
             this.hitsLeft = hitsLeft;
 
-            runTask(r -> r.runTaskTimer(MythicLib.plugin, 0, 1));
+            scheduleTask(0, 1);
         }
 
         @Override
-        protected @Nullable BukkitRunnable newTask() {
-            return new BukkitRunnable() {
+        protected @Nullable Runnable newTask() {
+            return new Runnable() {
                 double ti = 0;
                 double y = 0;
 

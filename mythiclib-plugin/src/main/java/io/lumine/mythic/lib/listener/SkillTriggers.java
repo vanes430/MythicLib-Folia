@@ -40,7 +40,12 @@ import java.util.Collection;
 
 public class SkillTriggers implements Listener {
     public SkillTriggers() {
-        Bukkit.getScheduler().runTaskTimer(MythicLib.plugin, () -> MMOPlayerData.forEachPlaying(online -> online.getPassiveSkillMap().tickTimerSkills()), 0, 1);
+        Bukkit.getGlobalRegionScheduler().runAtFixedRate(MythicLib.plugin, task -> MMOPlayerData.forEachPlaying(online -> {
+            var onlinePlayer = online.getPlayer();
+            if (onlinePlayer != null)
+                onlinePlayer.getScheduler().run(MythicLib.plugin, scheduled -> online.getPassiveSkillMap().tickTimerSkills(), () -> {
+                });
+        }), 1, 1);
     }
 
     @EventHandler

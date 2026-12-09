@@ -11,7 +11,8 @@ import io.lumine.mythic.lib.version.VParticle;
 import org.bukkit.Location;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.LivingEntity;
-import org.bukkit.scheduler.BukkitRunnable;
+import io.papermc.paper.threadedregions.scheduler.ScheduledTask;
+import org.bukkit.Bukkit;
 import org.bukkit.util.Vector;
 import org.jetbrains.annotations.NotNull;
 
@@ -43,7 +44,9 @@ public class Starfall extends SkillHandler<TargetSkillResult> {
     }
 
     private void playParticleEffect(Location source) {
-        new BukkitRunnable() {
+        ScheduledTask[] task = new ScheduledTask[1];
+        Location scheduleLoc = source.clone();
+        Runnable body = new Runnable() {
             final double ran = Math.random() * Math.PI * 2;
             final Location origin = source.add(Math.cos(ran) * 3, 6, Math.sin(ran) * 3);
             final Vector vec = source.add(0, .65, 0).toVector().subtract(origin.toVector()).multiply(.05);
@@ -59,10 +62,11 @@ public class Starfall extends SkillHandler<TargetSkillResult> {
                     if (ti >= 1) {
                         origin.getWorld().spawnParticle(VParticle.FIREWORK.get(), origin, 24, 0, 0, 0, .12);
                         origin.getWorld().playSound(origin, Sounds.ENTITY_FIREWORK_ROCKET_BLAST, 1, 2);
-                        cancel();
+                        if (task[0] != null) task[0].cancel();
                     }
                 }
             }
-        }.runTaskTimer(MythicLib.plugin, 0, 1);
+        };
+        task[0] = Bukkit.getRegionScheduler().runAtFixedRate(MythicLib.plugin, scheduleLoc, scheduled -> body.run(), 1, 1);
     }
 }

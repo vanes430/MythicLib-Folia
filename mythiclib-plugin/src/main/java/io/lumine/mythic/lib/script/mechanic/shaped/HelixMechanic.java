@@ -12,7 +12,8 @@ import io.lumine.mythic.lib.skill.SkillMetadata;
 import io.lumine.mythic.lib.util.configobject.ConfigObject;
 import io.lumine.mythic.lib.util.lang3.Validate;
 import org.bukkit.Location;
-import org.bukkit.scheduler.BukkitRunnable;
+import io.papermc.paper.threadedregions.scheduler.ScheduledTask;
+import org.bukkit.Bukkit;
 import org.bukkit.util.Vector;
 import org.jetbrains.annotations.NotNull;
 
@@ -65,7 +66,8 @@ public class HelixMechanic extends Mechanic {
         Validate.isTrue(dir.lengthSquared() > 0, "Direction cannot be zero");
 
         final double yaw_i = UtilityMethods.getYawPitch(dir)[0] - yawSpread / 2;
-        new BukkitRunnable() {
+        ScheduledTask[] task = new ScheduledTask[1];
+        Runnable body = new Runnable() {
 
             // Tick counter
             int counter = 0;
@@ -77,7 +79,7 @@ public class HelixMechanic extends Mechanic {
                      * code will makethe runnable loop forever.
                      */
                     if (counter++ >= points) {
-                        cancel();
+                        if (task[0] != null) task[0].cancel();
                         return;
                     }
 
@@ -92,6 +94,7 @@ public class HelixMechanic extends Mechanic {
                     }
                 }
             }
-        }.runTaskTimer(MythicLib.plugin, 0, timeInterval);
+        };
+        task[0] = Bukkit.getRegionScheduler().runAtFixedRate(MythicLib.plugin, source, scheduled -> body.run(), 1, timeInterval);
     }
 }

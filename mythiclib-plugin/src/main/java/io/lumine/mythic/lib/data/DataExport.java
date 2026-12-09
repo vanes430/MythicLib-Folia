@@ -3,7 +3,9 @@ package io.lumine.mythic.lib.data;
 import io.lumine.mythic.lib.api.player.MMOPlayerData;
 import io.lumine.mythic.lib.profile.SessionUpdateReason;
 import org.bukkit.command.CommandSender;
-import org.bukkit.scheduler.BukkitRunnable;
+import io.papermc.paper.threadedregions.scheduler.ScheduledTask;
+import org.bukkit.Bukkit;
+import java.util.concurrent.TimeUnit;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -79,7 +81,8 @@ public class DataExport<H extends SynchronizedDataHolder, O extends OfflineDataH
         output.sendMessage("ETA: " + DECIMAL_FORMAT.format(timeEstimation) + "s");
 
         // Save player data
-        new BukkitRunnable() {
+        ScheduledTask[] exportTask = new ScheduledTask[1];
+        Runnable body = new Runnable() {
             int errorCount = 0;
             int batchCounter = 0;
 
@@ -93,7 +96,7 @@ public class DataExport<H extends SynchronizedDataHolder, O extends OfflineDataH
                      * leaks and output the results to the command executor
                      */
                     if (index >= playerIds.size()) {
-                        cancel();
+                        if (exportTask[0] != null) exportTask[0].cancel();
 
                         // Close both
                         sourceHandler.close();
@@ -117,7 +120,8 @@ public class DataExport<H extends SynchronizedDataHolder, O extends OfflineDataH
 
                 batchCounter++;
             }
-        }.runTaskTimerAsynchronously(manager.getOwningPlugin(), 0, BATCH_PERIOD);
+        };
+        exportTask[0] = Bukkit.getAsyncScheduler().runAtFixedRate(manager.getOwningPlugin(), task -> body.run(), 1, BATCH_PERIOD * 50L, TimeUnit.MILLISECONDS);
 
         return true;
     }

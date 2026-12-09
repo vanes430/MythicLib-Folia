@@ -83,7 +83,7 @@ public class IndicatorConfig {
 
         // No movement
         if (!move)
-            Bukkit.getScheduler().runTaskLater(MythicLib.plugin, holo::despawn, lifespan);
+            Bukkit.getRegionScheduler().runDelayed(MythicLib.plugin, loc, task -> holo.despawn(), Math.max(1, lifespan));
         else holo.flyOut(this, dir);
     }
 }

@@ -22,12 +22,6 @@ import java.util.stream.Collectors;
 public class HologramsHologramFactory implements HologramFactory {
     private final HologramManager hologramManager = JavaPlugin.getPlugin(HologramPlugin.class).getHologramManager();
 
-    /*public void displayIndicator(Location loc, String message, Player player) {
-		Hologram hologram = new Hologram("MMOItems_" + UUID.randomUUID().toString(), loc);
-		hologramManager.addActiveHologram(hologram);
-		hologram.addLine(new TextLine(hologram, message));
-		Bukkit.getScheduler().scheduleSyncDelayedTask(MMOItems.plugin, () -> hologramManager.deleteHologram(hologram), 20);
-	} */
 
     @NotNull
     public Hologram newHologram(@NotNull Location loc, @NotNull List<String> lines) {

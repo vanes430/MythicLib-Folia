@@ -22,16 +22,6 @@ import java.util.UUID;
  */
 public class CMIHologramFactory implements HologramFactory {
 
-    /*public void displayIndicator(Location loc, String format, Player player) {
-        final com.Zrips.CMI.Modules.Holograms.CMIHologram hologram = new com.Zrips.CMI.Modules.Holograms.CMIHologram("MythicLib_" + UUID.randomUUID().toString(), loc);
-        hologram.setLines(Collections.singletonList(format));
-        if (player != null)
-            hologram.hide(player.getUniqueId());
-        CMI.getInstance().getHologramManager().addHologram(hologram);
-        hologram.update();
-
-        Bukkit.getScheduler().scheduleSyncDelayedTask(MythicLib.plugin, () -> CMI.getInstance().getHologramManager().removeHolo(hologram), 20);
-    }*/
 
     @NotNull
     public Hologram newHologram(@NotNull Location loc, @NotNull List<String> lines) {

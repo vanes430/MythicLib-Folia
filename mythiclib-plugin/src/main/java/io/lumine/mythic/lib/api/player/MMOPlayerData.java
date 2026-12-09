@@ -159,7 +159,7 @@ public class MMOPlayerData {
 
         // Only clear the Player instance a few ticks later
         // TODO improve this, only clear once the session has been closed
-        Bukkit.getScheduler().runTaskLater(MythicLib.plugin, () -> {
+        Bukkit.getGlobalRegionScheduler().runDelayed(MythicLib.plugin, task -> {
 
             // Ignore if player logged in again
             if (this.isOnline()) return;

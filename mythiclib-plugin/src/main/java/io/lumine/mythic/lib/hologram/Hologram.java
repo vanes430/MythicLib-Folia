@@ -3,7 +3,8 @@ package io.lumine.mythic.lib.hologram;
 import io.lumine.mythic.lib.MythicLib;
 import io.lumine.mythic.lib.util.IndicatorConfig;
 import org.bukkit.Location;
-import org.bukkit.scheduler.BukkitRunnable;
+import io.papermc.paper.threadedregions.scheduler.ScheduledTask;
+import org.bukkit.Bukkit;
 import org.bukkit.util.Vector;
 import org.jetbrains.annotations.NotNull;
 
@@ -18,8 +19,10 @@ public abstract class Hologram {
     public abstract void updateLocation(@NotNull Location loc);
 
     public void flyOut(@NotNull IndicatorConfig settings, @NotNull Vector dir) {
-        new BukkitRunnable() {
-            final Location loc = getLocation().clone();
+        ScheduledTask[] task = new ScheduledTask[1];
+        final Location startLoc = getLocation().clone();
+        Runnable body = new Runnable() {
+            final Location loc = startLoc;
             double v = 6 * settings.initialUpwardVelocity; // Initial upward velocity
             int ticks = 0; // Counter
 
@@ -34,7 +37,7 @@ public abstract class Hologram {
                 // Remove hologram when reaching end of life
                 if (ticks++ * settings.tickPeriod >= settings.lifespan) {
                     despawn();
-                    cancel();
+                    if (task[0] != null) task[0].cancel();
                     return;
                 }
 
@@ -42,7 +45,8 @@ public abstract class Hologram {
                 loc.add(dir.getX() * DT, v * DT, dir.getZ() * DT);
                 updateLocation(loc);
             }
-        }.runTaskTimer(MythicLib.plugin, 0, settings.tickPeriod);
+        };
+        task[0] = Bukkit.getRegionScheduler().runAtFixedRate(MythicLib.plugin, startLoc, scheduled -> body.run(), 1, Math.max(1, settings.tickPeriod));
     }
 
     public abstract void updateLines(List<String> lines);

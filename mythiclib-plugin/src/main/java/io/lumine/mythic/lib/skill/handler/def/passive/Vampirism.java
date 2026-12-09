@@ -20,7 +20,8 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
-import org.bukkit.scheduler.BukkitRunnable;
+import io.papermc.paper.threadedregions.scheduler.ScheduledTask;
+import org.bukkit.Bukkit;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
@@ -51,7 +52,8 @@ public class Vampirism extends SkillHandler<AttackSkillResult> implements Listen
     }
 
     private static void playParticleEffect(Location loc) {
-        new BukkitRunnable() {
+        ScheduledTask[] task = new ScheduledTask[1];
+        Runnable body = new Runnable() {
             double ti = 0;
             double dis = 0;
 
@@ -65,9 +67,10 @@ public class Vampirism extends SkillHandler<AttackSkillResult> implements Listen
                                 loc.clone().add(Math.cos(j + (ti / 20)) * dis, 0, Math.sin(j + (ti / 20)) * dis), 1,
                                 new Particle.DustOptions(Color.RED, 1));
                 }
-                if (ti >= 17) cancel();
+                if (ti >= 17 && task[0] != null) task[0].cancel();
             }
-        }.runTaskTimer(MythicLib.plugin, 0, 1);
+        };
+        task[0] = Bukkit.getRegionScheduler().runAtFixedRate(MythicLib.plugin, loc, scheduled -> body.run(), 1, 1);
     }
 
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)

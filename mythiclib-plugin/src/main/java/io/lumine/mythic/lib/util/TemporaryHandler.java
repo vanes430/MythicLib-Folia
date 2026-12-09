@@ -3,13 +3,14 @@ package io.lumine.mythic.lib.util;
 import io.lumine.mythic.lib.MythicLib;
 import io.lumine.mythic.lib.api.player.MMOPlayerData;
 import io.lumine.mythic.lib.util.lang3.Validate;
+import io.papermc.paper.threadedregions.scheduler.ScheduledTask;
 import org.bukkit.Bukkit;
+import org.bukkit.entity.Player;
 import org.bukkit.event.Event;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.HandlerList;
 import org.bukkit.event.Listener;
 import org.bukkit.plugin.java.JavaPlugin;
-import org.bukkit.scheduler.BukkitRunnable;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -17,7 +18,6 @@ import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
-import java.util.function.Consumer;
 import java.util.function.Function;
 
 public abstract class TemporaryHandler implements Listener {
@@ -49,7 +49,7 @@ public abstract class TemporaryHandler implements Listener {
      * for instance. This is purely optional.
      */
     @Nullable
-    private BukkitRunnable runnable;
+    private ScheduledTask task;
 
     public TemporaryHandler(@NotNull HandlerList... handlerLists) {
         this(MythicLib.plugin, handlerLists);
@@ -65,7 +65,7 @@ public abstract class TemporaryHandler implements Listener {
 
     /**
      * Util class to facilitate the temporary registration of event listeners
-     * coupled to bukkit runnables.
+     * coupled to scheduled runnables.
      *
      * @param plugin         Plugin registering the listener
      * @param attachedPlayer Player to which this listener is attached
@@ -105,9 +105,9 @@ public abstract class TemporaryHandler implements Listener {
         open = false;
         if (!fromSession && this.attachedPlayer != null) this.attachedPlayer.removeTemporaryHandler(this);
         onClose();
-        if (runnable != null && !runnable.isCancelled()) {
-            runnable.cancel();
-            runnable = null;
+        if (task != null && !task.isCancelled()) {
+            task.cancel();
+            task = null;
         }
         for (HandlerList list : handlerLists) list.unregister(this);
         return true;
@@ -116,23 +116,55 @@ public abstract class TemporaryHandler implements Listener {
     /**
      * Unregisters the temporary listener after some delay
      *
-     * @param duration Delay before un-registration
+     * @param duration Delay before un-registration, in ticks
      */
     public void closeAfter(long duration) {
-        Bukkit.getScheduler().runTaskLater(MythicLib.plugin, this::close, duration);
+        long delay = Math.max(1, duration);
+        Player player = attachedPlayer();
+        if (player != null)
+            player.getScheduler().runDelayed(plugin, scheduled -> close(), () -> {
+            }, delay);
+        else
+            Bukkit.getGlobalRegionScheduler().runDelayed(plugin, scheduled -> close(), delay);
     }
 
-    public void runTask(@NotNull Consumer<BukkitRunnable> action) {
-        Validate.isTrue(this.runnable == null, "Runnable already registered");
+    /**
+     * Schedules {@link #newTask()} at a fixed rate on the attached player's
+     * entity scheduler (Folia), or on the global region scheduler when no
+     * player is attached. Delays/periods below 1 tick are clamped to 1,
+     * which Folia requires.
+     */
+    public void scheduleTask(long initialDelayTicks, long periodTicks) {
+        Validate.isTrue(this.task == null, "Task already scheduled");
 
-        this.runnable = Objects.requireNonNull(newTask(), "#newTask() returned null");
-        action.accept(runnable);
+        Runnable body = Objects.requireNonNull(newTask(), "#newTask() returned null");
+        long delay = Math.max(1, initialDelayTicks);
+        long period = Math.max(1, periodTicks);
+
+        Player player = attachedPlayer();
+        if (player != null) {
+            this.task = player.getScheduler().runAtFixedRate(plugin, scheduled -> body.run(), this::closeRetired, delay, period);
+        } else {
+            this.task = Bukkit.getGlobalRegionScheduler().runAtFixedRate(plugin, scheduled -> body.run(), delay, period);
+        }
+    }
+
+    private void closeRetired() {
+        // Attached entity was removed: the scheduled task is already gone,
+        // just unregister this handler.
+        this.task = null;
+        close();
+    }
+
+    @Nullable
+    private Player attachedPlayer() {
+        return attachedPlayer != null ? attachedPlayer.getPlayer() : null;
     }
 
     //region To be overridden
 
     @Nullable
-    protected BukkitRunnable newTask() {
+    protected Runnable newTask() {
         // Must be overridden if used
         return null;
     }
@@ -157,21 +189,21 @@ public abstract class TemporaryHandler implements Listener {
     @NotNull
     public static TemporaryHandler timerTask(@NotNull MMOPlayerData attachedPlayer,
                                              long taskPeriod,
-                                             @NotNull Function<TemporaryHandler, BukkitRunnable> task) {
-        return task(attachedPlayer, runnable -> runnable.runTaskTimer(MythicLib.plugin, 0, taskPeriod), task);
+                                             @NotNull Function<TemporaryHandler, Runnable> task) {
+        return task(attachedPlayer, 0, taskPeriod, task);
     }
 
     @NotNull
     public static TemporaryHandler task(@NotNull MMOPlayerData attachedPlayer,
-                                        @NotNull Consumer<BukkitRunnable> taskAction,
-                                        @NotNull Function<TemporaryHandler, BukkitRunnable> task) {
+                                        long initialDelayTicks, long taskPeriod,
+                                        @NotNull Function<TemporaryHandler, Runnable> task) {
         TemporaryHandler handler = new TemporaryHandler(attachedPlayer) {
             @Override
-            protected BukkitRunnable newTask() {
+            protected Runnable newTask() {
                 return task.apply(this);
             }
         };
-        handler.runTask(taskAction);
+        handler.scheduleTask(initialDelayTicks, taskPeriod);
         return handler;
     }
 
