@@ -27,7 +27,6 @@ public enum RPGPluginEnum {
     MCRPG("McRPG"),
     AURELIUMSKILLS("AureliumSkills"),
     AURASKILLS("AuraSkills"),
-    SKILLS("Skills"),
     SKILLSPRO("SkillsPro"),
 
     ;

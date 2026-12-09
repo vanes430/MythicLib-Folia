@@ -192,7 +192,10 @@ buildNumber.properties
 
 ### NetBeans ###
 nbproject/private/
-build/
+/mythiclib-plugin/build/
+/mythiclib-rpg/build/
+/mythiclib-v26_1_2/build/
+/mythiclib-dist/build/
 nbbuild/
 dist/
 nbdist/

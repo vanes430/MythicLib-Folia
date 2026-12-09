@@ -217,52 +217,13 @@ public class ServerVersion {
     //endregion
 
     /**
-     * Maps Bukkit versions to their respective NMS version.
-     * <p>
-     * 26.1.2+ Spigot and Paper builds have issues with their
-     * NMS version number, so the easiest now is to hardcode
-     * all the required mappings.
+     * The single supported NMS mapping: Canvas 26.1.2. All pre-26.1.2
+     * wrapper modules were dropped during the Gradle/Canvas migration.
      */
     private enum NMSVersion {
 
+        // The only supported target platform: Canvas 26.1.2.
         v26_1_2(26, 1, 2),
-        v26_1(26, 1),
-
-        // 1.21
-        // Source: https://www.spigotmc.org/wiki/spigot-nms-and-minecraft-versions-1-21/
-        v1_21_R7(1, 21, 11),
-        v1_21_R6(1, 21, 9),
-        v1_21_R5(1, 21, 6),
-        v1_21_R4(1, 21, 5),
-        v1_21_R3(1, 21, 4),
-        v1_21_R2(1, 21, 2),
-        v1_21_R1(1, 21),
-
-        // 1.16-1.20
-        // Source: https://www.spigotmc.org/wiki/spigot-nms-and-minecraft-versions-1-16/
-        v1_20_R4(1, 20, 5),
-        v1_20_R3(1, 20, 3),
-        v1_20_R2(1, 20, 2),
-        v1_20_R1(1, 20),
-
-        v1_19_R3(1, 19, 4),
-        v1_19_R2(1, 19, 3),
-        v1_19_R1(1, 19),
-
-        v1_18_R2(1, 18, 2),
-        v1_18_R1(1, 18),
-
-        v1_17_R1(1, 17),
-
-        v1_16_R3(1, 16, 4),
-        v1_16_R2(1, 16, 2),
-        v1_16_R1(1, 16),
-
-        // 1.15-1.14
-        // Source: https://www.spigotmc.org/wiki/spigot-nms-and-minecraft-versions-1-10-1-15/
-        v1_15_R1(1, 15),
-
-        v1_14_R1(1, 14),
 
         ;
 

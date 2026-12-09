@@ -9,7 +9,6 @@ public enum HologramFactoryList {
     CORETOOLS("CoreTools", CoreToolsHologramFactory::new),
     TEXT_DISPLAYS("TextDisplays", BukkitHologramFactory::new),
     CMI("CMI", CMIHologramFactory::new),
-    DECENT_HOLOGRAMS("DecentHolograms", DecentHologramFactory::new),
     HOLOGRAPHIC_DISPLAYS("HolographicDisplays", HDHologramFactory::new),
     HOLOGRAMS("Holograms", HologramsHologramFactory::new),
     LEGACY_ARMOR_STANDS("LegacyArmorStands", LegacyBukkitHologramFactory::new),

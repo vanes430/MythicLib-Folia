@@ -19,21 +19,31 @@ Then add MythicLib-dist as dependency
 ```
 
 ### Compiling MythicLib
-MythicLib centralizes all the version-dependent code for MMOItems and MMOCore, requiring the use of NMS instead of the regular Bukkit API. Since Spigot 1.17, you now need to run a few additional commands if you're willing to use server NMS code. I encourage you to read [this post](https://www.spigotmc.org/threads/spigot-bungeecord-1-17-1-17-1.510208/#post-4184317) first.
 
-Here are the commands you can use to generate the required server artifacts using [BuildTools](https://www.spigotmc.org/wiki/buildtools/). Additional Note: since spigot 1.17 runs on Java 16 and my default Java installation is version 17, I had to redownload a Java 16 JDK and have BuildTools run on that one instead in order to build a remapped spigot 1.17.
+This fork targets exactly one platform: **Canvas 26.1.2** (the Folia-based
+Paper fork) on **JDK 25**. All pre-26.1.2 version wrapper modules
+(1.14 through 1.21 and 26.1) were removed, along with the Maven build.
+
+Requirements: JDK 25. No BuildTools run is needed anymore — the 26.1.2
+wrapper compiles against the Spigot 26.1.2 server jar from the Phoenix
+repo, and the plugin module against the Canvas API
+(`io.canvasmc.canvas:canvas-api:26.1.2.build.+`, resolved dynamically).
+
+```shell
+./gradlew build
 ```
-"C:\Program Files\Java\jdk-16.0.1\bin\java" -jar BuildTools.jar --rev 1.17   --remapped
-java                                        -jar BuildTools.jar --rev 1.18   --remapped
-java                                        -jar BuildTools.jar --rev 1.18.2 --remapped
-java                                        -jar BuildTools.jar --rev 1.19   --remapped
-java                                        -jar BuildTools.jar --rev 1.19.3 --remapped
-java                                        -jar BuildTools.jar --rev 1.20.1 --remapped
-// etc...
-```
 
-To save time, you can also keep the only version that corresponds to your server build and remove the rest.
-Version wrappers all have a different Maven modules, so just keep the one you're interested in.
-This method also allows you to directly use your server JAR as plugin dependency, simplifying dependency management.
+This builds all modules and runs the unit tests. The deployable fat jar
+(plugin + RPG integrations + 26.1.2 NMS wrapper, with the usual
+relocations) is written to `target/MythicLib-1.7.1-SNAPSHOT.jar`.
 
-The official Phoenix repo contains MythicLib >1.5.2 builds, so you can work on a custom build of MMOItems or MMOCore without having to locally build MythicLib, if you're only considering minor edits.
+Module layout:
+
+- `mythiclib-plugin` — the plugin itself (compiled against Canvas API)
+- `mythiclib-rpg` — optional RPG-plugin integrations (AuraSkills, mcMMO, …)
+- `mythiclib-v26_1_2` — the single NMS `VersionWrapper` for 26.1.2
+- `mythiclib-dist` — packaging only; produces the fat jar in `target/`
+
+Note: Folia scheduler migration (direct Folia API at call sites) is the
+next step after this build conversion — the plugin still uses the legacy
+Bukkit scheduler in its skill/timer code paths.

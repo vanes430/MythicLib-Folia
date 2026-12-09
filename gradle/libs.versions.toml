@@ -1,0 +1,93 @@
+# Single source of truth for dependency versions.
+# MythicLib is built for exactly one target: Canvas 26.1.2 (Folia).
+# All pre-26.1.2 version wrapper modules were dropped.
+
+[versions]
+canvasApi = "26.1.2.build.+"
+spigotServer = "26.1.2-R0.1-SNAPSHOT"
+annotations = "24.0.0"
+authlib = "7.0.61"
+datafixerupper = "8.0.16"
+brigadier = "1.0.18"
+netty = "4.1.68.Final"
+gson = "2.8.9"
+hikari = "3.4.5"
+bstats = "1.5"
+crunch = "2.0.3"
+anvilgui = "1.10.11-SNAPSHOT"
+placeholderapi = "2.11.6"
+packetevents = "2.9.0"
+worldguard = "7.0.12"
+worldedit = "7.3.9-beta"
+mythicmobs = "5.13.1-SNAPSHOT"
+profileApi = "1.2"
+nbtApi = "2.14.1"
+glowapi = "1.4.8"
+holographicDisplays = "3.0.5"
+holograms = "2.13"
+trHologram = "2.2"
+mcmmo = "2.1.228"
+cmi = "9.0.2.8"
+cmiLib = "1.2.2.0"
+residence = "6.0.1.6"
+spartan = "1.0"
+fabled = "1.0.4-R0.89-SNAPSHOT"
+coretools = "1.3.10"
+realDualWield = "1.1.36"
+dualWield = "2.9"
+auraskills = "2.2.0"
+heroes = "1.9.22"
+mcrpg = "1.1.2"
+rpl = "3.9.30"
+skillsPro = "18.9.0.1"
+battleLevels = "6.9.1"
+skillapi = "master"
+racesAndClasses = "1.2.6"
+aureliumSkills = "1.0.6"
+junit = "5.9.1"
+junitPlatform = "1.9.1"
+
+[libraries]
+canvas-api = { module = "io.canvasmc.canvas:canvas-api", version.ref = "canvasApi" }
+spigot-server = { module = "org.spigotmc:spigot", version.ref = "spigotServer" }
+jetbrains-annotations = { module = "org.jetbrains:annotations", version.ref = "annotations" }
+authlib = { module = "com.mojang:authlib", version.ref = "authlib" }
+datafixerupper = { module = "com.mojang:datafixerupper", version.ref = "datafixerupper" }
+brigadier = { module = "com.mojang:brigadier", version.ref = "brigadier" }
+netty-all = { module = "io.netty:netty-all", version.ref = "netty" }
+gson = { module = "com.google.code.gson:gson", version.ref = "gson" }
+hikari = { module = "com.zaxxer:HikariCP", version.ref = "hikari" }
+bstats-bukkit = { module = "org.bstats:bstats-bukkit", version.ref = "bstats" }
+crunch = { module = "com.github.Redempt:Crunch", version.ref = "crunch" }
+anvilgui = { module = "net.wesjd:anvilgui", version.ref = "anvilgui" }
+placeholderapi = { module = "me.clip:placeholderapi", version.ref = "placeholderapi" }
+packetevents-spigot = { module = "com.github.retrooper:packetevents-spigot", version.ref = "packetevents" }
+worldguard-bukkit = { module = "com.sk89q.worldguard:worldguard-bukkit", version.ref = "worldguard" }
+worldedit-bukkit = { module = "com.sk89q.worldedit:worldedit-bukkit", version.ref = "worldedit" }
+mythic-dist = { module = "io.lumine:Mythic-Dist", version.ref = "mythicmobs" }
+profile-api = { module = "fr.phoenixdevt:Profile-API", version.ref = "profileApi" }
+nbt-api-plugin = { module = "de.tr7zw:item-nbt-api-plugin", version.ref = "nbtApi" }
+glowapi = { module = "org.inventivetalent:glowapi", version.ref = "glowapi" }
+holographicdisplays-api = { module = "me.filoghost.holographicdisplays:holographicdisplays-api", version.ref = "holographicDisplays" }
+holograms = { module = "com.sainttx.holograms:Holograms", version.ref = "holograms" }
+trhologram = { module = "me.arasple.mc:TrHologram", version.ref = "trHologram" }
+mcmmo = { module = "com.gmail.nossr50:mcMMO", version.ref = "mcmmo" }
+cmi = { module = "com.Zrips:CMI", version.ref = "cmi" }
+cmilib = { module = "com.Zrips:CMILib", version.ref = "cmiLib" }
+residence = { module = "com.bekvon.bukkit.residence:Residence", version.ref = "residence" }
+spartan = { module = "me.vagdedes.spartan:SpartanAPI", version.ref = "spartan" }
+fabled = { module = "studio.magemonkey:fabled", version.ref = "fabled" }
+coretools-api = { module = "ranet:CoreTools-API", version.ref = "coretools" }
+realdualwield = { module = "com.evill4mer:RealDualWield", version.ref = "realDualWield" }
+dualwield = { module = "com.ranull:DualWield", version.ref = "dualWield" }
+auraskills-api-bukkit = { module = "dev.aurelium:auraskills-api-bukkit", version.ref = "auraskills" }
+heroes = { module = "com.herocraftonline:Heroes", version.ref = "heroes" }
+mcrpg = { module = "us.eunoians:McRPG", version.ref = "mcrpg" }
+rpl = { module = "me.baks:rpl", version.ref = "rpl" }
+skillspro = { module = "org.skills.main:SkillsPro", version.ref = "skillsPro" }
+battlelevels = { module = "me.robin:BattleLevels", version.ref = "battleLevels" }
+skillapi = { module = "com.github.Eniripsa96:SkillAPI", version.ref = "skillapi" }
+racesandclasses = { module = "de.tobiyas:RacesAndClasses", version.ref = "racesAndClasses" }
+aureliumskills = { module = "com.archyx:AureliumSkills", version.ref = "aureliumSkills" }
+junit-jupiter = { module = "org.junit.jupiter:junit-jupiter", version.ref = "junit" }
+junit-platform-launcher = { module = "org.junit.platform:junit-platform-launcher", version.ref = "junitPlatform" }

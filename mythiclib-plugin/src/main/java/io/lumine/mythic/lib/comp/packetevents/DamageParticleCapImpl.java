@@ -7,7 +7,7 @@ import com.github.retrooper.packetevents.event.PacketSendEvent;
 import com.github.retrooper.packetevents.protocol.packettype.PacketType;
 import com.github.retrooper.packetevents.protocol.particle.type.ParticleTypes;
 import com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerParticle;
-import io.lumine.mythic.lib.comp.protocollib.DamageParticleCap;
+import io.lumine.mythic.lib.comp.DamageParticleCap;
 import org.bukkit.entity.Player;
 
 public class DamageParticleCapImpl extends DamageParticleCap<PacketSendEvent, WrapperPlayServerParticle> {
