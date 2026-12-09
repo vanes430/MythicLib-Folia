@@ -3,6 +3,20 @@ import com.github.jengelman.gradle.plugins.shadow.tasks.ShadowJar
 plugins {
     id("org.gradle.java-library")
     id("com.gradleup.shadow") version "9.6.1"
+    id("maven-publish")
+}
+
+publishing {
+    publications {
+        create<MavenPublication>("maven") {
+            groupId = "io.lumine"
+            artifactId = "MythicLib-dist"
+            version = project.version.toString()
+            artifact(tasks.named<ShadowJar>("shadowJar").get().archiveFile) {
+                builtBy(tasks.named("shadowJar"))
+            }
+        }
+    }
 }
 
 // Packaging-only project, as the old Maven dist module was: merges the
