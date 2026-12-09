@@ -200,10 +200,11 @@ public abstract class GeneratedInventory extends PluginInventory {
     //region Live updates
 
     public void liveUpdate(InventoryItem<?> item, int n, ItemStack placed, Consumer<ItemStack> update) {
-        Tasks.runSync(MythicLib.plugin, () -> {
+        player.getScheduler().run(MythicLib.plugin, task -> {
             if (lastOpened == null) return;
             update.accept(placed);
             lastOpened.setItem(item.getSlots().get(n), placed);
+        }, () -> {
         });
     }
 

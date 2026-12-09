@@ -145,8 +145,11 @@ public class Navigator implements Listener {
             closed = false;
         }
 
-        // Only then we open the inventory sync
-        Tasks.runSync(MythicLib.plugin, () -> openToPlayer(newBukkitInventory));
+        // Only then we open the inventory sync. Opening an inventory must run on the
+        // player's own region/entity thread on Folia; the global region thread
+        // (Tasks.runSync) is rejected by Canvas TickGuard ("Cannot init menu async").
+        player.getScheduler().run(MythicLib.plugin, task -> openToPlayer(newBukkitInventory), () -> {
+        });
 
         startBackgroundTask(upmost); // Start background task
 

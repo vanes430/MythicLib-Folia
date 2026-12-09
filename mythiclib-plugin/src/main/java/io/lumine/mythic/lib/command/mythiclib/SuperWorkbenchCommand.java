@@ -5,6 +5,7 @@ import io.lumine.mythic.lib.api.util.ui.FFPMythicLib;
 import io.lumine.mythic.lib.api.util.ui.FriendlyFeedbackCategory;
 import io.lumine.mythic.lib.api.util.ui.FriendlyFeedbackProvider;
 import io.lumine.mythic.lib.api.util.ui.SilentNumbers;
+import io.lumine.mythic.lib.MythicLib;
 import io.lumine.mythic.lib.command.CommandTreeExplorer;
 import io.lumine.mythic.lib.command.CommandTreeRoot;
 import org.bukkit.Bukkit;
@@ -85,8 +86,10 @@ public class SuperWorkbenchCommand extends CommandTreeRoot {
             // Open that station to them
             Inventory swb = SuperWorkbenchMapping.getSuperWorkbench(target);
 
-            // Open it
-            target.openInventory(swb);
+            // Open it on the target's own entity thread (Folia/Canvas requirement)
+            final var targetFinal = target;
+            target.getScheduler().run(MythicLib.plugin, task -> targetFinal.openInventory(swb), () -> {
+            });
 
             return CommandResult.SUCCESS;
 
