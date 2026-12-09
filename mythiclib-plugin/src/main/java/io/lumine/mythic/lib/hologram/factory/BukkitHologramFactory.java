@@ -7,13 +7,17 @@ import io.lumine.mythic.lib.hologram.HologramFactory;
 import io.lumine.mythic.lib.util.IndicatorConfig;
 import io.lumine.mythic.lib.util.lang3.Validate;
 import org.bukkit.Bukkit;
+import org.bukkit.Color;
 import org.bukkit.Location;
 import org.bukkit.NamespacedKey;
 import org.bukkit.entity.Display;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.TextDisplay;
 import org.bukkit.persistence.PersistentDataType;
+import org.bukkit.util.Transformation;
 import org.bukkit.util.Vector;
+import org.joml.Quaternionf;
+import org.joml.Vector3f;
 import org.jetbrains.annotations.NotNull;
 
 import javax.annotation.Nonnull;
@@ -83,6 +87,9 @@ public class BukkitHologramFactory implements HologramFactory /*, Listener*/ {
                     textDisplay.getPersistentDataContainer().set(PDC_KEY, PersistentDataType.BOOLEAN, true);
                     textDisplay.setBillboard(Display.Billboard.CENTER);
                     textDisplay.setText(line);
+                    textDisplay.setBackgroundColor(Color.fromARGB(0, 0, 0, 0));
+                    textDisplay.setShadowed(true);
+                    textDisplay.setTransformation(new Transformation(new Vector3f(), new Quaternionf(0, 0, 0, 1), new Vector3f(1.5f, 1.5f, 1.5f), new Quaternionf(0, 0, 0, 1)));
                 });
                 // as.setInterpolationDuration(INTERPOLATION_DURATION);
 
