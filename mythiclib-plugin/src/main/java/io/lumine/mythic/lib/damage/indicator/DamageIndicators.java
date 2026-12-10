@@ -153,7 +153,7 @@ public class DamageIndicators extends Module {
             for (var indicator : groupMode.getIndicators(event.getDamage())) {
                 // Ignore minimal damage values
                 final var damageValue = indicator.getValue() + modifierDue;
-                if (damageValue > 0) holograms.add(computeFormat(event.getDamage(), indicator));
+                if (damageValue > 0) holograms.add(computeFormat(event.getDamage(), indicator, damageValue));
             }
 
             // Use multiple holograms
@@ -199,12 +199,14 @@ public class DamageIndicators extends Module {
     }
 
     @NotNull
-    private String computeFormat(DamageMetadata damage, DamageIndicator indicator) {
+    private String computeFormat(DamageMetadata damage, DamageIndicator indicator, double value) {
         final var crit = damage.isCrit(indicator);
         final @Nullable var indicatorFont = crit && fontCrit != null ? fontCrit : font;
+        // Display the modified value (includes external damage modifiers, e.g. AE enchants)
+        // instead of the raw tracked packet value
         final @NotNull var formattedDamage = indicatorFont == null
-                ? indicatorConfig.formatNumber(indicator.getValue())
-                : indicatorFont.format(indicatorConfig.formatNumber(indicator.getValue()));
+                ? indicatorConfig.formatNumber(value)
+                : indicatorFont.format(indicatorConfig.formatNumber(value));
 
         return MythicLib.plugin.getPlaceholderParser().parse(null, indicatorConfig.getRaw()
                 .replace("{icon}", computeIcon(indicator, crit))
